@@ -84,5 +84,125 @@
       "en": "Data controller\n\n[TO BE COMPLETED] Entity responsible for personal data and contact person (name, role, email).\n\nData collected\n\nThe website only collects the data entered in its forms: canteen booking request, Salesian Marathon registration, donation and contact message. Depending on the form: last name, first name, email, phone, date of birth, country, emergency contact, request details.\n\nPurposes\n\nThis data is used only to process your request: reply to a booking, manage a registration, record a donation and issue its receipt, answer a message. It is never sold or transferred.\n\nPayment\n\nOnline payments (donations) are processed by the provider FedaPay. The website never sees or stores any bank card or Mobile Money account data.\n\nRetention period\n\n[TO BE COMPLETED] Retention period for each type of request (bookings, registrations, donations, messages).\n\nCookies\n\nThe website uses no advertising or audience measurement cookies. A single technical cookie is set, for managers signed in to the administration area.\n\nYour rights\n\nYou may request access to, correction or deletion of your data, and object to its processing, by writing to info@desaleswa.org. In Benin, you may refer to the Personal Data Protection Authority (APDP)."
     },
     "maj": "2026-12-04"
+  },
+  "congregation": {
+    "intro": {
+      "fr": "Les Oblats de Saint François de Sales (OSFS) sont une congrégation religieuse de prêtres et de frères, fondée à Troyes au XIXe siècle par le Père Louis Brisson. En Afrique de l'Ouest, ils sont présents au Bénin, à Parakou et à Djougou, et forment leurs futurs membres à Parakou et à Abidjan.",
+      "en": "The Oblates of St Francis de Sales (OSFS) are a religious congregation of priests and brothers, founded in Troyes in the 19th century by Father Louis Brisson. In West Africa they are present in Benin, in Parakou and Djougou, and train their future members in Parakou and Abidjan."
+    },
+    "histoire": {
+      "fr": "Les Oblats de Saint François de Sales sont nés à Troyes, en France, de la rencontre entre la Mère Marie de Sales Chappuis, religieuse de la Visitation, et l'abbé Louis Brisson, prêtre du diocèse de Troyes, né en 1817 à Plancy et ordonné prêtre le 19 décembre 1840.\n\nL'abbé Brisson, aumônier de la Visitation, fonde d'abord la congrégation des Oblates avec Léonie Aviat et Lucie Canuet, au service des jeunes ouvrières. Les premiers vœux sont prononcés le 11 octobre 1871. La congrégation des Oblats naît ensuite : le premier noviciat s'ouvre le 12 octobre 1873 au collège Saint-Bernard, avec six novices.\n\nLe Bref laudatif du 24 décembre 1875 place la congrégation sous la juridiction directe du Souverain Pontife. Les premiers vœux des Oblats sont prononcés le 27 août 1876. Louis Brisson en est le premier supérieur.\n\nLes lois françaises de 1904 obligent les Oblats à fermer leurs œuvres en France. Ils se dispersent en Europe, puis la congrégation s'étend à l'Afrique, aux Amériques et à l'Asie. Aujourd'hui, la Province France-Afrique de l'Ouest compte une entité au Bénin, autour de Parakou.",
+      "en": "The Oblates of St Francis de Sales were born in Troyes, France, from the meeting of Mother Marie de Sales Chappuis, a Visitation nun, and Father Louis Brisson, a priest of the diocese of Troyes, born in 1817 in Plancy and ordained on 19 December 1840.\n\nAs chaplain of the Visitation, Father Brisson first founded the Oblate Sisters with Léonie Aviat and Lucie Canuet, to serve young working women. The first vows were made on 11 October 1871. The Oblate Fathers followed: the first novitiate opened on 12 October 1873 at the Collège Saint-Bernard, with six novices.\n\nThe Brief of praise of 24 December 1875 placed the congregation directly under the Sovereign Pontiff. The first vows of the Oblates were made on 27 August 1876. Louis Brisson was the first superior.\n\nFrench laws of 1904 forced the Oblates to close their works in France. They scattered across Europe, then the congregation spread to Africa, the Americas and Asia. Today the France-West Africa Province has an entity in Benin, around Parakou."
+    },
+    "spiritualite": {
+      "fr": "La spiritualité des Oblats est celle de saint François de Sales (1567-1622), évêque de Genève et docteur de l'Église. Elle s'adresse à tous : chacun, dans son état de vie et son travail, est appelé à la sainteté.\n\nElle se résume dans une formule du saint : « Il faut tout faire par amour, et rien par force. » Douceur, humilité, confiance en Dieu et attention au moment présent en sont les traits principaux.\n\nLe Père Brisson a donné aux Oblats le Directoire spirituel de saint François de Sales comme règle de vie quotidienne : une manière simple de s'unir à Dieu dans chacune des actions de la journée.\n\nLa devise de la congrégation est « Vive + Jésus ».\n\n[À COMPLÉTER] Texte de présentation de la spiritualité validé par la Congrégation (rubriques de l'ancien site : « Pensée du jour », « La spiritualité salésienne en 10 points »).",
+      "en": "The spirituality of the Oblates is that of Saint Francis de Sales (1567-1622), bishop of Geneva and doctor of the Church. It is for everyone: each person, in their state of life and work, is called to holiness.\n\nIt is summed up in a saying of the saint: “Do everything through love, nothing through force.” Gentleness, humility, trust in God and attention to the present moment are its main features.\n\nFather Brisson gave the Oblates the Spiritual Directory of Saint Francis de Sales as their rule of daily life: a simple way of uniting oneself with God in each action of the day.\n\nThe motto of the congregation is “Vive + Jésus” (Live Jesus).\n\n[TO BE COMPLETED] Presentation of the spirituality validated by the Congregation (sections of the former website: “Thought of the day”, “Salesian spirituality in 10 points”)."
+    },
+    "charisme": {
+      "fr": "Le charisme des OSFS est de vivre et de transmettre l'esprit de saint François de Sales : être des imitateurs du Christ, tel que ce saint l'a reçu, vécu et enseigné dans l'Évangile.\n\nLa congrégation se consacre à l'enseignement et à l'éducation des jeunes, au ministère paroissial et à l'apostolat missionnaire. Son blason porte la phrase latine « Tenui nec dimittam » : « Je l'ai saisi et ne le lâcherai pas ».",
+      "en": "The charism of the OSFS is to live and pass on the spirit of Saint Francis de Sales: to imitate Christ as the saint received, lived and taught him in the Gospel.\n\nThe congregation is devoted to teaching and youth education, parish ministry and missionary work. Its coat of arms bears the Latin phrase “Tenui nec dimittam”: “I held him and will not let him go”."
+    },
+    "activites": {
+      "fr": "Éducation : complexe scolaire Saint François de Sales et pastorale scolaire à Parakou.\n\nJeunesse : aumônerie des étudiants de 18 à 30 ans à l'Université de Parakou ; projet du Salésianum de Baka, centre de formation de jeunes et foyer d'étudiants ; internat pour garçons issus de zones rurales.\n\nPastorale : paroisses de Parakou et d'Alfa-Kpara (Djougou), aumônerie des cadres et des personnalités politiques.\n\nSport, arts et santé : le Marathon salésien de Parakou, organisé depuis 2007.\n\nCommunications sociales.\n\nProjets en cours ou annoncés : espace sportif à Okédama (Parakou), foyer d'étudiantes et gymnase multisport à Baka, salle informatique pour le complexe scolaire.",
+      "en": "Education: Saint François de Sales school complex and school pastoral care in Parakou.\n\nYouth: chaplaincy for students aged 18 to 30 at the University of Parakou; the Salésianum de Baka project, a youth formation centre and student residence; boarding house for boys from rural areas.\n\nPastoral work: parishes in Parakou and Alfa-Kpara (Djougou), chaplaincy for executives and political figures.\n\nSport, arts and health: the Salesian Marathon of Parakou, held since 2007.\n\nSocial communications.\n\nCurrent or announced projects: sports area at Okédama (Parakou), female students' residence and multisport gym at Baka, computer room for the school complex."
+    },
+    "leadership": {
+      "fr": "Supérieur provincial : le Père Symphorien Noudéhou Gbaguidi, nommé le 24 mai 2022 par le Révérend Père Barry Strong, Supérieur général.\n\nConseillers provinciaux, choisis lors du chapitre provincial du 24 au 28 juillet 2022 : Père Thierry Mollard, Père Bruno Lecoin, Père Oscar Tawema et Père Luc Amétodou, assistant provincial.\n\n[À COMPLÉTER] Vérifier que cette composition (2022) est toujours d'actualité, et préciser le responsable de l'entité Bénin.",
+      "en": "Provincial superior: Father Symphorien Noudéhou Gbaguidi, appointed on 24 May 2022 by Reverend Father Barry Strong, Superior General.\n\nProvincial councillors, chosen at the provincial chapter of 24 to 28 July 2022: Father Thierry Mollard, Father Bruno Lecoin, Father Oscar Tawema and Father Luc Amétodou, provincial assistant.\n\n[TO BE COMPLETED] Check that this composition (2022) is still current, and name the head of the Benin entity."
+    },
+    "coordonnees": {
+      "fr": "OSFS, Province France-Afrique de l'Ouest, Entité Bénin\nBP 216, Parakou, Bénin\nE-mail : info@desaleswa.org\n\n[À COMPLÉTER] Téléphone et adresse physique de la maison provinciale.",
+      "en": "OSFS, France-West Africa Province, Benin Entity\nPO Box 216, Parakou, Benin\nEmail: info@desaleswa.org\n\n[TO BE COMPLETED] Phone number and street address of the provincial house."
+    },
+    "communautes": [
+      {
+        "id": "parakou-noviciat",
+        "nom": {
+          "fr": "Noviciat des Oblats",
+          "en": "Oblate novitiate"
+        },
+        "type": "formation",
+        "ville": "Parakou",
+        "pays": {
+          "fr": "Bénin",
+          "en": "Benin"
+        },
+        "description": {
+          "fr": "Maison du noviciat des Oblats, dans l'archidiocèse de Parakou.",
+          "en": "The Oblate novitiate house, in the archdiocese of Parakou."
+        },
+        "horaires": {
+          "fr": "",
+          "en": ""
+        },
+        "contact": ""
+      },
+      {
+        "id": "parakou-paroisse",
+        "nom": {
+          "fr": "Paroisse de Parakou [À COMPLÉTER : nom]",
+          "en": "Parakou parish [TO BE COMPLETED: name]"
+        },
+        "type": "paroisse",
+        "ville": "Parakou",
+        "pays": {
+          "fr": "Bénin",
+          "en": "Benin"
+        },
+        "description": {
+          "fr": "Paroisse confiée aux Oblats, qui accompagne environ 5 000 personnes.",
+          "en": "Parish entrusted to the Oblates, serving about 5,000 people."
+        },
+        "horaires": {
+          "fr": "[À COMPLÉTER] Horaires des messes.",
+          "en": "[TO BE COMPLETED] Mass times."
+        },
+        "contact": ""
+      },
+      {
+        "id": "alfa-kpara",
+        "nom": {
+          "fr": "Paroisse d'Alfa-Kpara [À COMPLÉTER : nom]",
+          "en": "Alfa-Kpara parish [TO BE COMPLETED: name]"
+        },
+        "type": "paroisse",
+        "ville": "Djougou (Alfa-Kpara)",
+        "pays": {
+          "fr": "Bénin",
+          "en": "Benin"
+        },
+        "description": {
+          "fr": "Paroisse confiée aux Oblats, qui accompagne environ 2 000 personnes.",
+          "en": "Parish entrusted to the Oblates, serving about 2,000 people."
+        },
+        "horaires": {
+          "fr": "[À COMPLÉTER] Horaires des messes.",
+          "en": "[TO BE COMPLETED] Mass times."
+        },
+        "contact": ""
+      },
+      {
+        "id": "abidjan-scolasticat",
+        "nom": {
+          "fr": "Scolasticat Saint-François-de-Sales",
+          "en": "Saint Francis de Sales scholasticate"
+        },
+        "type": "formation",
+        "ville": "Abidjan",
+        "pays": {
+          "fr": "Côte d'Ivoire",
+          "en": "Côte d'Ivoire"
+        },
+        "description": {
+          "fr": "Maison d'études des jeunes Oblats après le noviciat.",
+          "en": "House of studies for young Oblates after the novitiate."
+        },
+        "horaires": {
+          "fr": "",
+          "en": ""
+        },
+        "contact": ""
+      }
+    ]
   }
 }

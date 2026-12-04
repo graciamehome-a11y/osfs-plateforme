@@ -1,59 +1,52 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { hasLocale } from "@/lib/i18n";
+import { entityColor, hasLocale } from "@/lib/i18n";
 import { rubriques } from "@/lib/congregation";
-import PageHead, { Block, Pending } from "@/components/PageHead";
+import { getSection } from "@/lib/content/store";
+import { paragraphs, tr } from "@/lib/content/read";
+import PageHead, { Texte } from "@/components/PageHead";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/congregation">) {
+  const { lang } = await params;
+  return { title: lang === "en" ? "Congregation" : "Congrégation" };
+}
 
 export default async function Page({ params }: PageProps<"/[lang]/congregation">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const fr = lang === "fr";
+  const c = await getSection("congregation");
 
   return (
     <>
       <PageHead
         eyebrow="OSFS"
-        photoName="congregation"
-        title={fr ? "Congrégation des Oblats de Saint François de Sales" : "Congregation of the Oblates of St Francis de Sales"}
-        intro={fr ? "Identité, spiritualité, missions et activités des OSFS." : "Identity, spirituality, missions and activities of the OSFS."}
+        color={entityColor.congregation}
+        title={fr ? "La Congrégation" : "The Congregation"}
       />
-      <div className="mx-auto max-w-6xl px-4 pb-16">
-        <div className="mt-10 grid gap-px bg-trait border border-trait rounded-md overflow-hidden sm:grid-cols-2 lg:grid-cols-4">
-          {rubriques.map((r) => (
-            <Link
-              key={r.slug}
-              href={`/${lang}/congregation/${r.slug}`}
-              className="group bg-white p-6 hover:bg-creme transition-colors"
-            >
-              <h2 className="text-xl text-bordeaux group-hover:underline underline-offset-4 decoration-or decoration-2">
-                {r.titre[lang]}
-              </h2>
-              <p className="mt-2 text-sm text-gris">{r.resume[lang]}</p>
-            </Link>
-          ))}
-        </div>
-
-        <Block title={fr ? "Liens" : "Links"}>
-          <p>
-            {fr
-              ? "Lien vers le site international des OSFS et, lorsque cela est pertinent, vers les autres entités de la congrégation."
-              : "Link to the international OSFS website and, where relevant, to the other entities of the congregation."}
-          </p>
-        </Block>
-        <Block title={fr ? "Soutenir les œuvres" : "Support the works"}>
-          <p>
-            <Link href={`/${lang}/dons`} className="font-semibold text-bordeaux underline underline-offset-4">
-              {fr ? "Faire un don au profit de la Congrégation" : "Donate to the Congregation"}
-            </Link>
-          </p>
-        </Block>
-        <Block title={fr ? "Page d'identification des membres" : "Member identification page"}>
-          <Pending>
-            {fr
-              ? "À confirmer : fiche publique par oblat, espace personnel avec authentification, ou les deux, en lien avec le célébret. La création d'un compte pour chaque oblat n'est pas une décision acquise."
-              : "To be confirmed: public profile per oblate, personal space with login, or both, linked to the celebret. Creating an account for every oblate is not a settled decision."}
-          </Pending>
-        </Block>
+      <div className="mx-auto max-w-4xl px-4 pb-16">
+        <Texte text={tr(c.intro, lang)} className="text-lg" />
+        <ul className="mt-12 divide-y divide-trait border-y border-trait">
+          {rubriques.map((r) => {
+            const extrait = r.slug === "communautes" ? "" : paragraphs(tr(c[r.slug], lang))[0] ?? "";
+            return (
+              <li key={r.slug}>
+                <Link href={`/${lang}/congregation/${r.slug}`} className="group flex items-baseline gap-4 py-5">
+                  <span className="flex-1">
+                    <span className="block font-serif text-xl group-hover:text-bordeaux">{r.titre[lang]}</span>
+                    {extrait && <span className="mt-1 block text-sm text-gris line-clamp-1">{extrait}</span>}
+                  </span>
+                  <span aria-hidden className="text-gris group-hover:text-bordeaux">→</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-10">
+          <Link href={`/${lang}/dons`} className="font-semibold text-bordeaux underline underline-offset-4">
+            {fr ? "Soutenir les œuvres de la Congrégation" : "Support the works of the Congregation"}
+          </Link>
+        </p>
       </div>
     </>
   );

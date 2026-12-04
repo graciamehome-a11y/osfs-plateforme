@@ -102,6 +102,47 @@ export const sections: SectionDef[] = [
     ],
   },
   {
+    id: "congregation",
+    label: "Congrégation",
+    description: "Présentation, histoire, spiritualité, charisme, activités, responsables, communautés et paroisses.",
+    fields: [
+      intro,
+      { key: "histoire", label: "Fondation et histoire", type: "i18n-long" },
+      { key: "spiritualite", label: "Spiritualité", type: "i18n-long" },
+      { key: "charisme", label: "Charisme", type: "i18n-long" },
+      { key: "activites", label: "Activités et œuvres", type: "i18n-long" },
+      { key: "leadership", label: "Responsables", type: "i18n-long" },
+      { key: "coordonnees", label: "Coordonnées", type: "i18n-long" },
+    ],
+    lists: [
+      {
+        key: "communautes",
+        label: "Communautés et paroisses",
+        item: "Communauté ou paroisse",
+        titleKey: "nom",
+        fields: [
+          { key: "nom", label: "Nom", type: "i18n" },
+          {
+            key: "type",
+            label: "Type",
+            type: "select",
+            options: [
+              { value: "communaute", label: "Communauté" },
+              { value: "paroisse", label: "Paroisse" },
+              { value: "formation", label: "Maison de formation" },
+              { value: "oeuvre", label: "Œuvre" },
+            ],
+          },
+          { key: "ville", label: "Ville", type: "text" },
+          { key: "pays", label: "Pays", type: "i18n" },
+          { key: "description", label: "Présentation", type: "i18n-long" },
+          { key: "horaires", label: "Horaires (messes, accueil)", type: "i18n-long" },
+          { key: "contact", label: "Contact", type: "text" },
+        ],
+      },
+    ],
+  },
+  {
     id: "legal",
     label: "Mentions légales et confidentialité",
     description: "Textes des pages Mentions légales et Politique de confidentialité.",

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Great_Vibes, Inter, Playfair_Display } from "next/font/google";
 import "../globals.css";
 import { hasLocale, locales } from "@/lib/i18n";
 import { dict } from "@/lib/dict";
@@ -8,7 +8,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"] });
+const script = Great_Vibes({ variable: "--font-script", subsets: ["latin"], weight: "400" });
+const serif = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], style: ["normal", "italic"] });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -32,7 +33,7 @@ export default async function RootLayout({
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return (
-    <html lang={lang} className={`${inter.variable} ${serif.variable}`}>
+    <html lang={lang} className={`${inter.variable} ${serif.variable} ${script.variable}`}>
       <body className="min-h-screen flex flex-col">
         <Header lang={lang} />
         <main className="flex-1">{children}</main>

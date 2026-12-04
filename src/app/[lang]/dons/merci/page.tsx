@@ -28,7 +28,7 @@ async function Message({ lang, searchParams }: { lang: Locale; searchParams: Pro
   return (
     <>
       <PageHead eyebrow={lang === "fr" ? "Faire un don" : "Donate"} title={titre} />
-      <div className="mx-auto max-w-4xl px-4 pb-16">
+      <div className="mx-auto max-w-4xl px-5 pb-20 pt-6">
         <p className="text-lg text-gris">{texte}</p>
         <Link href={`/${lang}${k === "echec" ? "/dons" : ""}`} className="mt-8 inline-block rounded-full bg-bordeaux px-6 py-2.5 text-sm font-semibold text-white">
           {k === "echec" ? (lang === "fr" ? "Réessayer" : "Try again") : lang === "fr" ? "Retour à l'accueil" : "Back to home"}

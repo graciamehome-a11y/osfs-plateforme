@@ -9,7 +9,7 @@ export default async function PageLegale({ lang, champ, title }: { lang: Locale;
   return (
     <>
       <PageHead title={title} eyebrow="OSFS" />
-      <div className="mx-auto max-w-4xl px-4 pb-16">
+      <div className="mx-auto max-w-4xl px-5 pb-20 pt-6">
         <Texte text={tr(legal[champ], lang)} className="mt-6 text-base" />
         {maj && (
           <p className="mt-10 text-sm text-gris">

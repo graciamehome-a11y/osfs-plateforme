@@ -1,50 +1,55 @@
 import { paragraphs, isTodo } from "@/lib/content/read";
 
-// En-tête de page sobre, sur fond blanc : surtitre, titre, introduction.
+import { Mots, Photo } from "./ui";
+
+// Bandeau de haut de page (photo ou aplat bleu), titre animé, introduction en dessous.
 export default function PageHead({
   title,
   intro,
   eyebrow,
-  color = "#7a1230",
+  photo,
   children,
 }: {
   title: string;
   intro?: string;
   eyebrow?: string;
   color?: string;
-  photoName?: string;
+  photo?: string;
   children?: React.ReactNode;
 }) {
   return (
-    <section className="bg-white">
-      <div className="mx-auto max-w-4xl px-4 pt-14 pb-6 md:pt-20">
-        {eyebrow && (
-          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gris">
-            <span className="h-0.5 w-10" style={{ background: color }} />
-            {eyebrow}
-          </p>
-        )}
-        <h1 className="mt-4 text-4xl md:text-6xl font-semibold leading-[1.05]" style={{ color }}>
-          {title}
-        </h1>
-        {intro && <p className="mt-5 max-w-2xl text-lg text-gris leading-relaxed">{intro}</p>}
-        {children}
-      </div>
-    </section>
+    <>
+      <section className="relative isolate flex min-h-[380px] items-end overflow-hidden bg-encre">
+        <Photo src={photo} alt="" label=" " className="absolute inset-0 -z-10" imgClassName="kenburns" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/60 to-black/20" />
+        <div className="mx-auto w-full max-w-6xl px-5 pb-14 pt-36 text-center">
+          {eyebrow && <p className="fondu text-sm text-white/75" style={{ "--d": "100ms" } as React.CSSProperties}>{eyebrow}</p>}
+          <h1 className="mt-3 text-4xl font-bold text-white md:text-6xl">
+            <Mots text={title} />
+          </h1>
+        </div>
+      </section>
+      {(intro || children) && (
+        <div className="mx-auto max-w-4xl px-5 pt-14">
+          {intro && <p data-reveal className="text-lg leading-relaxed text-gris">{intro}</p>}
+          {children}
+        </div>
+      )}
+    </>
   );
 }
 
 export function Block({ title, children, id }: { title: string; children: React.ReactNode; id?: string }) {
   return (
     <section id={id} className="mt-16 scroll-mt-24">
-      <h2 className="text-2xl md:text-3xl text-bordeaux">{title}</h2>
+      <h2 data-reveal className="text-2xl font-bold md:text-3xl text-encre">{title}</h2>
       <div className="mt-4 text-encre/90 leading-relaxed space-y-3">{children}</div>
     </section>
   );
 }
 
 export function Pending({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-md border border-or bg-or-soft px-4 py-3 text-sm">{children}</p>;
+  return <p className="rounded-md border border-or/60 bg-or-pale px-4 py-3 text-sm">{children}</p>;
 }
 
 // Texte long issu de l'administration : paragraphes séparés par une ligne vide.

@@ -18,5 +18,6 @@ export const typesCommunaute: Record<string, Texte> = {
   communaute: { fr: "Communauté", en: "Community" },
   paroisse: { fr: "Paroisse", en: "Parish" },
   formation: { fr: "Maison de formation", en: "Formation house" },
+  aumonerie: { fr: "Aumônerie", en: "Chaplaincy" },
   oeuvre: { fr: "Œuvre", en: "Work" },
 };

@@ -2,12 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { entityColor, hasLocale, type Locale } from "@/lib/i18n";
+import { hasLocale, type Locale } from "@/lib/i18n";
 import { rubriques, typesCommunaute } from "@/lib/congregation";
 import { getSection } from "@/lib/content/store";
 import { list, s, tr } from "@/lib/content/read";
 import type { SectionData } from "@/lib/content/schema";
-import PageHead, { Fiche, Texte } from "@/components/PageHead";
+import { Fiche, Texte } from "@/components/PageHead";
+import { PageHero } from "@/components/ui";
+import { photos } from "@/lib/photos";
 
 export function generateStaticParams() {
   return rubriques.map((r) => ({ section: r.slug }));
@@ -52,12 +54,11 @@ async function Contenu({ params }: { params: PageProps<"/[lang]/congregation/[se
   if (!r) notFound();
   const fr = lang === "fr";
   const c = await getSection("congregation");
-  const color = entityColor.congregation;
-
+  
   return (
     <>
-      <PageHead eyebrow={fr ? "Congrégation" : "Congregation"} title={r.titre[lang]} color={color} />
-      <div className="mx-auto max-w-4xl px-4 pb-16">
+      <PageHero lang={lang} titre={r.titre[lang]} sousTitre={fr ? "La Congrégation" : "The Congregation"} photo={r.slug === "communautes" ? photos.fideles2 : r.slug === "activites" ? photos.fideles4 : photos.fideles3} />
+      <div data-reveal className="mx-auto max-w-4xl px-5 py-16">
         {r.slug === "charisme" && (
           <Image
             src="/images/saint-francois-de-sales.jpg"
@@ -77,7 +78,7 @@ async function Contenu({ params }: { params: PageProps<"/[lang]/congregation/[se
               .filter((x) => x.slug !== r.slug)
               .map((x) => (
                 <li key={x.slug}>
-                  <Link href={`/${lang}/congregation/${x.slug}`} className="text-gris hover:text-bordeaux">
+                  <Link href={`/${lang}/congregation/${x.slug}`} className="text-gris transition-colors hover:text-or-fonce">
                     {x.titre[lang]}
                   </Link>
                 </li>

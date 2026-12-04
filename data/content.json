@@ -30,11 +30,48 @@
         "id": "youtube",
         "nom": "YouTube",
         "url": ""
+      }
+    ],
+    "pensees": [
+      {
+        "id": "p1",
+        "texte": {
+          "fr": "Il faut tout faire par amour, et rien par force.",
+          "en": "Do everything through love, nothing through constraint."
+        },
+        "auteur": "Saint François de Sales"
       },
       {
-        "id": "instagram",
-        "nom": "Instagram",
-        "url": ""
+        "id": "p2",
+        "texte": {
+          "fr": "Soyez ce que vous êtes, et soyez-le bien.",
+          "en": "Be who you are, and be that well."
+        },
+        "auteur": "Saint François de Sales"
+      },
+      {
+        "id": "p3",
+        "texte": {
+          "fr": "Fleurissez là où Dieu vous a semés.",
+          "en": "Bloom where God has planted you."
+        },
+        "auteur": "Saint François de Sales"
+      },
+      {
+        "id": "p4",
+        "texte": {
+          "fr": "Rien n'est si fort que la douceur, rien n'est si doux que la vraie force.",
+          "en": "Nothing is so strong as gentleness, nothing so gentle as real strength."
+        },
+        "auteur": "Saint François de Sales"
+      },
+      {
+        "id": "p5",
+        "texte": {
+          "fr": "On prend plus de mouches avec une cuillerée de miel qu'avec cent barils de vinaigre.",
+          "en": "You catch more flies with a spoonful of honey than with a hundred barrels of vinegar."
+        },
+        "auteur": "Saint François de Sales"
       }
     ]
   },
@@ -54,7 +91,8 @@
         },
         "lien": "https://desaleswa.org/premiere-profession-religieuse-en-2024/",
         "une": true,
-        "publie": true
+        "publie": true,
+        "photo": ""
       },
       {
         "id": "marathon-16",
@@ -70,7 +108,8 @@
         },
         "lien": "https://desaleswa.org/resultats-marathon/",
         "une": false,
-        "publie": true
+        "publie": true,
+        "photo": "https://desaleswa.org/wp-content/uploads/2024/02/29467397958c48e68474f961f2818664.jpg"
       }
     ]
   },
@@ -116,32 +155,10 @@
     },
     "communautes": [
       {
-        "id": "parakou-noviciat",
+        "id": "okedama-paroisse",
         "nom": {
-          "fr": "Noviciat des Oblats",
-          "en": "Oblate novitiate"
-        },
-        "type": "formation",
-        "ville": "Parakou",
-        "pays": {
-          "fr": "Bénin",
-          "en": "Benin"
-        },
-        "description": {
-          "fr": "Maison du noviciat des Oblats, dans l'archidiocèse de Parakou.",
-          "en": "The Oblate novitiate house, in the archdiocese of Parakou."
-        },
-        "horaires": {
-          "fr": "",
-          "en": ""
-        },
-        "contact": ""
-      },
-      {
-        "id": "parakou-paroisse",
-        "nom": {
-          "fr": "Paroisse de Parakou [À COMPLÉTER : nom]",
-          "en": "Parakou parish [TO BE COMPLETED: name]"
+          "fr": "Paroisse Saint François de Sales d'Okédama",
+          "en": "Saint Francis de Sales Parish, Okédama"
         },
         "type": "paroisse",
         "ville": "Parakou",
@@ -150,65 +167,132 @@
           "en": "Benin"
         },
         "description": {
-          "fr": "Paroisse confiée aux Oblats, qui accompagne environ 5 000 personnes.",
-          "en": "Parish entrusted to the Oblates, serving about 5,000 people."
+          "fr": "",
+          "en": ""
         },
         "horaires": {
-          "fr": "[À COMPLÉTER] Horaires des messes.",
-          "en": "[TO BE COMPLETED] Mass times."
+          "fr": "[À COMPLÉTER]",
+          "en": "[TO BE COMPLETED]"
         },
         "contact": ""
       },
       {
-        "id": "alfa-kpara",
+        "id": "aumonerie-augustin",
         "nom": {
-          "fr": "Paroisse d'Alfa-Kpara [À COMPLÉTER : nom]",
-          "en": "Alfa-Kpara parish [TO BE COMPLETED: name]"
+          "fr": "Aumônerie Saint Augustin",
+          "en": "Saint Augustine Chaplaincy"
         },
-        "type": "paroisse",
-        "ville": "Djougou (Alfa-Kpara)",
+        "type": "aumonerie",
+        "ville": "Parakou",
         "pays": {
           "fr": "Bénin",
           "en": "Benin"
         },
         "description": {
-          "fr": "Paroisse confiée aux Oblats, qui accompagne environ 2 000 personnes.",
-          "en": "Parish entrusted to the Oblates, serving about 2,000 people."
+          "fr": "",
+          "en": ""
         },
         "horaires": {
-          "fr": "[À COMPLÉTER] Horaires des messes.",
-          "en": "[TO BE COMPLETED] Mass times."
+          "fr": "[À COMPLÉTER]",
+          "en": "[TO BE COMPLETED]"
         },
         "contact": ""
       },
       {
-        "id": "abidjan-scolasticat",
+        "id": "baka-paroisse",
         "nom": {
-          "fr": "Scolasticat Saint-François-de-Sales",
-          "en": "Saint Francis de Sales scholasticate"
+          "fr": "Paroisse de Baka",
+          "en": "Baka Parish"
         },
-        "type": "formation",
-        "ville": "Abidjan",
+        "type": "paroisse",
+        "ville": "Parakou",
         "pays": {
-          "fr": "Côte d'Ivoire",
-          "en": "Côte d'Ivoire"
+          "fr": "Bénin",
+          "en": "Benin"
         },
         "description": {
-          "fr": "Maison d'études des jeunes Oblats après le noviciat.",
-          "en": "House of studies for young Oblates after the novitiate."
-        },
-        "horaires": {
           "fr": "",
           "en": ""
+        },
+        "horaires": {
+          "fr": "[À COMPLÉTER]",
+          "en": "[TO BE COMPLETED]"
+        },
+        "contact": ""
+      },
+      {
+        "id": "baka-communaute",
+        "nom": {
+          "fr": "Communauté de Baka",
+          "en": "Baka Community"
+        },
+        "type": "communaute",
+        "ville": "Parakou",
+        "pays": {
+          "fr": "Bénin",
+          "en": "Benin"
+        },
+        "description": {
+          "fr": "",
+          "en": ""
+        },
+        "horaires": {
+          "fr": "[À COMPLÉTER]",
+          "en": "[TO BE COMPLETED]"
+        },
+        "contact": ""
+      },
+      {
+        "id": "okedama-communaute",
+        "nom": {
+          "fr": "Communauté d'Okédama",
+          "en": "Okédama Community"
+        },
+        "type": "communaute",
+        "ville": "Parakou",
+        "pays": {
+          "fr": "Bénin",
+          "en": "Benin"
+        },
+        "description": {
+          "fr": "",
+          "en": ""
+        },
+        "horaires": {
+          "fr": "[À COMPLÉTER]",
+          "en": "[TO BE COMPLETED]"
+        },
+        "contact": ""
+      },
+      {
+        "id": "djougou",
+        "nom": {
+          "fr": "Maison de formation de Djougou",
+          "en": "Djougou Formation House"
+        },
+        "type": "formation",
+        "ville": "Djougou",
+        "pays": {
+          "fr": "Bénin",
+          "en": "Benin"
+        },
+        "description": {
+          "fr": "",
+          "en": ""
+        },
+        "horaires": {
+          "fr": "[À COMPLÉTER]",
+          "en": "[TO BE COMPLETED]"
         },
         "contact": ""
       }
-    ]
+    ],
+    "celebrations": []
   },
   "formation": {
     "intro": {
-      "fr": "Devenir Oblat de Saint François de Sales, prêtre ou frère, se prépare pas à pas. La formation se déroule en trois grandes étapes, chacune accompagnée par un formateur. Elle aide le jeune à discerner l'appel de Dieu et à vivre l'esprit de saint François de Sales.\n\n[À COMPLÉTER] Présentation de la formation validée par la Congrégation.",
-      "en": "Becoming an Oblate of St Francis de Sales, as a priest or brother, is prepared step by step. Formation takes place in three main stages, each guided by a formator. It helps the young man discern God's call and live the spirit of Saint Francis de Sales.\n\n[TO BE COMPLETED] Presentation of formation validated by the Congregation."
+      "fr": "Devenir Oblat de Saint François de Sales, prêtre ou frère, se prépare pas à pas. La formation se déroule en trois grandes étapes, chacune accompagnée par un formateur. Elle aide le jeune à discerner l'appel de Dieu et à vivre l'esprit de saint François de Sales.",
+      "en": "Becoming an Oblate of St Francis de Sales, as a priest or brother, is prepared step by step. Formation takes place in three main stages, each guided by a formator. It helps the young man discern God's call and live the spirit of Saint Francis de Sales."
     },
     "vocation_nom": "[À COMPLÉTER]",
     "vocation_contact": "[À COMPLÉTER]",
@@ -244,12 +328,12 @@
           "en": "To check, with the help of the formators, that the call to religious life is real, and to prepare to enter the novitiate."
         },
         "duree": {
-          "fr": "[À COMPLÉTER]",
-          "en": "[TO BE COMPLETED]"
+          "fr": "≈ 1 à 2 ans (à confirmer)",
+          "en": "≈ 1 to 2 years (to be confirmed)"
         },
         "lieu": {
-          "fr": "[À COMPLÉTER]",
-          "en": "[TO BE COMPLETED]"
+          "fr": "Maison de formation de Djougou (à confirmer)",
+          "en": "Djougou formation house (to be confirmed)"
         },
         "maitre": "[À COMPLÉTER]",
         "quotidien": {
@@ -272,14 +356,14 @@
           "en": "To know the congregation from within and to commit through the vows of poverty, chastity and obedience."
         },
         "duree": {
-          "fr": "[À COMPLÉTER]",
-          "en": "[TO BE COMPLETED]"
+          "fr": "1 an (12 mois au moins)",
+          "en": "1 year (at least 12 months)"
         },
         "lieu": {
           "fr": "Noviciat des Oblats, Parakou (Bénin)",
           "en": "Oblate novitiate, Parakou (Benin)"
         },
-        "maitre": "[À COMPLÉTER] Maître des novices",
+        "maitre": "Maître des novices : [À COMPLÉTER]",
         "quotidien": {
           "fr": "[À COMPLÉTER] Horaire type d'une journée au noviciat.",
           "en": "[TO BE COMPLETED] A typical day at the novitiate."
@@ -300,8 +384,8 @@
           "en": "To prepare for perpetual vows and, for those called to it, for priestly ordination."
         },
         "duree": {
-          "fr": "[À COMPLÉTER]",
-          "en": "[TO BE COMPLETED]"
+          "fr": "≈ 6 ans, philosophie et théologie (à confirmer)",
+          "en": "≈ 6 years, philosophy and theology (to be confirmed)"
         },
         "lieu": {
           "fr": "Scolasticat Saint-François-de-Sales, Abidjan (Côte d'Ivoire)",
@@ -344,7 +428,8 @@
           "fr": "[À COMPLÉTER] Conditions d'admission, pièces à fournir et frais de scolarité.",
           "en": "[TO BE COMPLETED] Admission requirements, documents and tuition fees."
         },
-        "contact": "[À COMPLÉTER]"
+        "contact": "[À COMPLÉTER]",
+        "photo": "https://daabaaru.bj/storage/app/resources/resize/1200_0_auto/img_167dbb1eadf1498ff3d63f4c32af2d62.jpeg"
       },
       {
         "id": "salesianum",
@@ -369,7 +454,8 @@
           "fr": "",
           "en": ""
         },
-        "contact": ""
+        "contact": "",
+        "photo": ""
       },
       {
         "id": "lycee",
@@ -394,7 +480,8 @@
           "fr": "",
           "en": ""
         },
-        "contact": ""
+        "contact": "",
+        "photo": ""
       }
     ],
     "calendrier": [
@@ -410,6 +497,19 @@
     ],
     "projets": [
       {
+        "id": "batiment-csp",
+        "titre": {
+          "fr": "Nouveau bâtiment du CSP Saint François de Sales",
+          "en": "New building of the Saint François de Sales school complex"
+        },
+        "statut": "realise",
+        "texte": {
+          "fr": "Entièrement financé par les confrères oblats de la province de langue allemande, inauguré et béni.",
+          "en": "Fully financed by the Oblate confreres of the German-speaking province, inaugurated and blessed."
+        },
+        "photo": "https://daabaaru.bj/storage/app/media/wp/2022/10/IMG_202210291_160819681.jpeg"
+      },
+      {
         "id": "ecole-college",
         "titre": {
           "fr": "École et collège",
@@ -419,7 +519,8 @@
         "texte": {
           "fr": "Développement de l'école et du collège du complexe scolaire.",
           "en": "Development of the school complex's primary and secondary school."
-        }
+        },
+        "photo": ""
       },
       {
         "id": "informatique",
@@ -431,7 +532,8 @@
         "texte": {
           "fr": "Équipement d'une salle informatique au profit des élèves du complexe scolaire.",
           "en": "Equipping a computer room for the pupils of the school complex."
-        }
+        },
+        "photo": ""
       },
       {
         "id": "gymnase",
@@ -443,7 +545,8 @@
         "texte": {
           "fr": "Projets annoncés au Salésianum de Baka.",
           "en": "Projects announced at the Salésianum de Baka."
-        }
+        },
+        "photo": ""
       }
     ]
   },
@@ -576,6 +679,14 @@
         "libelle": {
           "fr": "Première édition",
           "en": "First edition"
+        }
+      },
+      {
+        "id": "c4",
+        "valeur": "16",
+        "libelle": {
+          "fr": "Éditions (2024)",
+          "en": "Editions (2024)"
         }
       },
       {

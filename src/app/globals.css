@@ -1,27 +1,46 @@
 @import "tailwindcss";
 
+/* Couleurs tirées du blason des OSFS : bleu, vert du laurier, rouge du ruban, or du soleil. */
 :root {
-  --bordeaux: #7a1230;
-  --bordeaux-deep: #5a0d23;
-  --or: #f0b323;
-  --or-soft: #fbf1d6;
-  --creme: #faf7f2;
-  --encre: #231a1c;
-  --gris: #6b6064;
-  --trait: #e8e0d8;
+  --bleu: #1e4e8c;
+  --bleu-fonce: #12335e;
+  --bleu-pale: #f2f6fb;
+  --vert: #2e7d3a;
+  --vert-fonce: #1f5a2b;
+  --vert-pale: #eaf4ec;
+  --rouge: #a3201d;
+  --or: #d9a520;
+  --or-fonce: #8a6a20;
+  --or-pale: #fbf3dc;
+  --encre: #1c2430;
+  --gris: #5f6b7a;
+  --gris-clair: #8a95a3;
+  --trait: #e3e8ef;
 }
 
 @theme inline {
-  --color-bordeaux: var(--bordeaux);
-  --color-bordeaux-deep: var(--bordeaux-deep);
+  --color-bleu: var(--bleu);
+  --color-bleu-fonce: var(--bleu-fonce);
+  --color-bleu-pale: var(--bleu-pale);
+  --color-vert: var(--vert);
+  --color-vert-fonce: var(--vert-fonce);
+  --color-vert-pale: var(--vert-pale);
+  --color-rouge: var(--rouge);
   --color-or: var(--or);
-  --color-or-soft: var(--or-soft);
-  --color-creme: var(--creme);
+  --color-or-fonce: var(--or-fonce);
+  --color-or-pale: var(--or-pale);
   --color-encre: var(--encre);
   --color-gris: var(--gris);
+  --color-gris-clair: var(--gris-clair);
   --color-trait: var(--trait);
+  /* Anciens noms, conservés pour l'administration et les formulaires. */
+  --color-bordeaux: var(--encre);
+  --color-bordeaux-deep: #000000;
+  --color-or-soft: var(--or-pale);
+  --color-creme: var(--bleu-pale);
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-serif), Georgia, serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-script: var(--font-script), cursive;
 }
 
 html {
@@ -41,6 +60,34 @@ h3 {
   letter-spacing: -0.01em;
 }
 
+/* Mots mis en valeur dans les titres : italique doré. */
+h1 em,
+h2 em,
+h3 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--or);
+}
+
+/* Écriture manuscrite pour les sous-titres. */
+.manuscrit {
+  font-family: var(--font-script);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+/* Lettrine sur le premier paragraphe d'une présentation. */
+.lettrine::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.6em;
+  line-height: 0.85;
+  padding: 0.06em 0.12em 0 0;
+  color: var(--or);
+  font-weight: 700;
+}
+
 :focus-visible {
   outline: 3px solid var(--or);
   outline-offset: 2px;
@@ -48,14 +95,174 @@ h3 {
 
 .champ {
   width: 100%;
-  border: 1px solid #cfc5bc;
+  border: 1px solid #cbd3dd;
   border-radius: 6px;
-  padding: 0.6rem 0.75rem;
+  padding: 0.65rem 0.8rem;
   background: #fff;
   font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 .champ:focus {
-  border-color: var(--bordeaux);
-  outline: 2px solid var(--or);
-  outline-offset: 0;
+  border-color: var(--bleu);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(30 78 140 / 0.15);
+}
+
+/* ---------- Animations ---------- */
+
+/* Les éléments qui glissent depuis les côtés ne doivent pas élargir la page sur mobile. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Apparition au défilement, en CSS pur (animations liées au défilement).
+   Les navigateurs qui ne les gèrent pas affichent simplement le contenu. */
+@supports (animation-timeline: view()) {
+  [data-reveal] {
+    animation: apparait linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+  [data-reveal="gauche"] {
+    animation-name: depuis-gauche;
+  }
+  [data-reveal="droite"] {
+    animation-name: depuis-droite;
+  }
+  [data-reveal="zoom"] {
+    animation-name: grandit;
+  }
+}
+@keyframes apparait {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+@keyframes depuis-gauche {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+}
+@keyframes depuis-droite {
+  from {
+    opacity: 0;
+    transform: translateX(70px);
+  }
+}
+@keyframes grandit {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* Titres : les mots montent un à un. */
+.mots .mot {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+}
+.mots .mot > span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: monte 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i) * 70ms + 150ms);
+}
+@keyframes monte {
+  to {
+    transform: none;
+  }
+}
+
+.fondu {
+  opacity: 0;
+  animation: fondu 1s ease forwards;
+  animation-delay: var(--d, 600ms);
+}
+@keyframes fondu {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Photo de fond qui avance lentement (effet « Ken Burns »). */
+.kenburns {
+  animation: kenburns 22s ease-in-out infinite alternate;
+  transform-origin: 60% 40%;
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.14) translate(-1.5%, -1%);
+  }
+}
+
+/* Cartes photo : zoom lent au survol. */
+.carte-photo img {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.carte-photo:hover img,
+.carte-photo:focus-visible img {
+  transform: scale(1.08);
+}
+.carte-photo .cadre {
+  transition:
+    inset 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.6s;
+}
+.carte-photo:hover .cadre {
+  inset: 12px;
+  background-color: rgb(0 0 0 / 0.28);
+}
+
+/* Flèche qui rebondit sous le héros. */
+.rebond {
+  animation: rebond 2s ease-in-out infinite;
+}
+@keyframes rebond {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* Défilement continu (partenaires). */
+.defile {
+  animation: defile 30s linear infinite;
+}
+.defile:hover {
+  animation-play-state: paused;
+}
+@keyframes defile {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .fondu,
+  .mots .mot > span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

@@ -29,21 +29,31 @@ export default function CalendrierCantine({ l, cfg }: { l: L; cfg: CalConfig }) 
   };
 
   const style = {
-    libre: "bg-green-50 text-green-900 border-green-200",
-    cours: "bg-gray-50 text-gray-400 border-gray-200 line-through",
-    reserve: "bg-red-50 text-red-800 border-red-200",
+    libre: "bg-vert-pale text-vert border-[#b9dcc0] font-semibold cursor-pointer hover:scale-110 hover:bg-vert hover:text-white hover:shadow-md",
+    cours: "bg-[#f3f5f8] text-[#a8b1bc] border-trait",
+    reserve: "bg-[#fbe9e8] text-rouge border-[#f1c3c0]",
   } as const;
 
+  // Une date libre cliquée est reportée dans le formulaire de réservation.
+  const choisir = (date: string) => {
+    const champ = document.querySelector<HTMLInputElement>('input[name="date"]');
+    if (!champ) return;
+    champ.value = date;
+    champ.dispatchEvent(new Event("input", { bubbles: true }));
+    champ.scrollIntoView({ behavior: "smooth", block: "center" });
+    champ.focus({ preventScroll: true });
+  };
+
   return (
-    <div className="max-w-md rounded-md border border-trait p-4">
+    <div className="max-w-md rounded-xl border border-trait p-5">
       <div className="mb-3 flex items-center justify-between">
-        <button type="button" onClick={() => go(-1)} aria-label={l.prev} className="rounded border border-trait px-3 py-1">
+        <button type="button" onClick={() => go(-1)} aria-label={l.prev} className="rounded-full border border-trait px-3 py-1 transition hover:border-or hover:text-or-fonce">
           ‹
         </button>
         <strong className="font-serif text-lg" aria-live="polite">
           {l.months[cur.m]} {cur.y}
         </strong>
-        <button type="button" onClick={() => go(1)} aria-label={l.next} className="rounded border border-trait px-3 py-1">
+        <button type="button" onClick={() => go(1)} aria-label={l.next} className="rounded-full border border-trait px-3 py-1 transition hover:border-or hover:text-or-fonce">
           ›
         </button>
       </div>
@@ -57,23 +67,30 @@ export default function CalendrierCantine({ l, cfg }: { l: L; cfg: CalConfig }) 
           if (d === null) return <span key={`v${i}`} />;
           const st = statutDuJour(cfg, iso(cur.y, cur.m, d));
           return (
-            <span key={d} title={st === "libre" ? l.free : st === "cours" ? l.school : l.booked} className={`grid h-9 place-items-center rounded border text-sm ${style[st]}`}>
+            <button
+              type="button"
+              key={d}
+              disabled={st !== "libre"}
+              onClick={() => choisir(iso(cur.y, cur.m, d))}
+              title={st === "libre" ? l.free : st === "cours" ? l.school : l.booked}
+              className={`grid h-10 place-items-center rounded-md border text-sm transition-all duration-200 ${style[st]}`}
+            >
               {d}
-            </span>
+            </button>
           );
         })}
       </div>
       <ul className="mt-4 flex flex-wrap gap-3 text-xs">
         <li>
-          <span className="mr-1 inline-block h-3 w-3 rounded bg-green-200" />
+          <span className="mr-1 inline-block h-3 w-3 rounded bg-vert-pale border border-[#b9dcc0]" />
           {l.free}
         </li>
         <li>
-          <span className="mr-1 inline-block h-3 w-3 rounded bg-gray-200" />
+          <span className="mr-1 inline-block h-3 w-3 rounded bg-[#f3f5f8] border border-trait" />
           {l.school}
         </li>
         <li>
-          <span className="mr-1 inline-block h-3 w-3 rounded bg-red-200" />
+          <span className="mr-1 inline-block h-3 w-3 rounded bg-[#fbe9e8] border border-[#f1c3c0]" />
           {l.booked}
         </li>
       </ul>

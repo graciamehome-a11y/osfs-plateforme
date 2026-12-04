@@ -22,7 +22,7 @@ export default async function Page({ params }: PageProps<"/[lang]/contact">) {
   return (
     <>
       <PageHead eyebrow={fr ? "Nous joindre" : "Get in touch"} title="Contact" />
-      <div className="mx-auto max-w-4xl px-4 pb-16">
+      <div className="mx-auto max-w-4xl px-5 pb-20 pt-6">
         <div className="mt-6">
           <Fiche
             items={[

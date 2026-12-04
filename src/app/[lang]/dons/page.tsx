@@ -26,7 +26,7 @@ export default async function Page({ params }: PageProps<"/[lang]/dons">) {
 
   return (
     <>
-      <PageHead eyebrow={fr ? "Soutenir" : "Support"} title={fr ? "Faire un don" : "Donate"} />
+      <PageHead eyebrow={fr ? "Soutenir" : "Support"} title={fr ? "Faire un *don*" : "*Donate*"} photo="https://desaleswa.org/wp-content/uploads/2024/10/WhatsApp-Image-2024-10-11-a-22.44.50_49b1fe25.jpg" />
       <div className="mx-auto max-w-4xl px-4 pb-16">
         <Texte text={tr(d.intro, lang)} className="text-lg" />
 

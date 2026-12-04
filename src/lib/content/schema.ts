@@ -361,6 +361,39 @@ export const sections: SectionDef[] = [
     ],
   },
   {
+    id: "dons",
+    label: "Faire un don",
+    description: "Texte de la page de don, destinations, montants proposés et moyens de paiement affichés.",
+    fields: [
+      intro,
+      { key: "montants", label: "Montants proposés (FCFA)", type: "text", help: "Séparés par des virgules, ex. 5000, 10000, 25000. Laisser vide pour un montant libre uniquement." },
+      { key: "autres", label: "Autres façons de donner (virement, sur place…)", type: "i18n-long" },
+      { key: "recu", label: "Reçu et utilisation des dons", type: "i18n-long" },
+    ],
+    lists: [
+      {
+        key: "destinations",
+        label: "Destinations du don",
+        item: "Destination",
+        titleKey: "nom",
+        fields: [
+          { key: "nom", label: "Nom", type: "i18n" },
+          { key: "texte", label: "Description courte", type: "i18n" },
+        ],
+      },
+      {
+        key: "moyens",
+        label: "Moyens de paiement affichés",
+        item: "Moyen",
+        titleKey: "nom",
+        fields: [
+          { key: "nom", label: "Nom", type: "text" },
+          { key: "texte", label: "Précision", type: "i18n" },
+        ],
+      },
+    ],
+  },
+  {
     id: "legal",
     label: "Mentions légales et confidentialité",
     description: "Textes des pages Mentions légales et Politique de confidentialité.",

@@ -72,3 +72,7 @@ export async function datesCantineReservees(): Promise<string[]> {
     .filter((x) => x.type === "cantine" && x.statut === "accepte" && /^\d{4}-\d{2}-\d{2}$/.test(x.data.date ?? ""))
     .map((x) => x.data.date);
 }
+
+export async function getSubmission(id: string) {
+  return (await listSubmissions()).find((x) => x.id === id) ?? null;
+}

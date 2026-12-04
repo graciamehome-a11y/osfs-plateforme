@@ -758,5 +758,97 @@
         "logo": ""
       }
     ]
+  },
+  "dons": {
+    "intro": {
+      "fr": "Votre don soutient la vie et les œuvres des Oblats de Saint François de Sales au Bénin : la formation des jeunes religieux, l'école, la cantine et les projets pour la jeunesse.",
+      "en": "Your donation supports the life and works of the Oblates of St Francis de Sales in Benin: the formation of young religious, the school, the canteen and youth projects."
+    },
+    "montants": "",
+    "autres": {
+      "fr": "[À COMPLÉTER] Virement bancaire (coordonnées du compte de la Congrégation), don sur place ou par chèque.",
+      "en": "[TO BE COMPLETED] Bank transfer (Congregation account details), on-site donation or cheque."
+    },
+    "recu": {
+      "fr": "[À COMPLÉTER] Délivrance d'un reçu, possibilité de don anonyme, utilisation des dons.",
+      "en": "[TO BE COMPLETED] Receipts, anonymous giving, how donations are used."
+    },
+    "destinations": [
+      {
+        "id": "congregation",
+        "nom": {
+          "fr": "La Congrégation",
+          "en": "The Congregation"
+        },
+        "texte": {
+          "fr": "Vie des communautés et formation",
+          "en": "Community life and formation"
+        }
+      },
+      {
+        "id": "ecole",
+        "nom": {
+          "fr": "L'école",
+          "en": "The school"
+        },
+        "texte": {
+          "fr": "Élèves et projets scolaires",
+          "en": "Pupils and school projects"
+        }
+      },
+      {
+        "id": "cantine",
+        "nom": {
+          "fr": "La cantine",
+          "en": "The canteen"
+        },
+        "texte": {
+          "fr": "Repas des élèves",
+          "en": "Pupils' meals"
+        }
+      }
+    ],
+    "moyens": [
+      {
+        "id": "mtn",
+        "nom": "MTN Mobile Money",
+        "texte": {
+          "fr": "Via FedaPay",
+          "en": "Through FedaPay"
+        }
+      },
+      {
+        "id": "moov",
+        "nom": "Moov Money",
+        "texte": {
+          "fr": "Via FedaPay",
+          "en": "Through FedaPay"
+        }
+      },
+      {
+        "id": "celtiis",
+        "nom": "Celtiis",
+        "texte": {
+          "fr": "Via FedaPay",
+          "en": "Through FedaPay"
+        }
+      },
+      {
+        "id": "carte",
+        "nom": "Mastercard / Visa",
+        "texte": {
+          "fr": "Carte bancaire via FedaPay",
+          "en": "Bank card through FedaPay"
+        }
+      },
+      {
+        "id": "fedapay",
+        "nom": "FedaPay",
+        "texte": {
+          "fr": "Prestataire de paiement sécurisé",
+          "en": "Secure payment provider"
+        }
+      }
+    ]
   }
 }

@@ -1,73 +1,93 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n";
 import { dict } from "@/lib/dict";
-import PageHead, { Block, Pending } from "@/components/PageHead";
-import Tuile from "@/components/Tuile";
-import { entityColor } from "@/lib/i18n";
-import DemandeForm, { type Field } from "@/components/DemandeForm";
+import { getSection } from "@/lib/content/store";
+import { list, s, tr } from "@/lib/content/read";
+import { fedapayConfigured, fedapayMode } from "@/lib/fedapay";
+import PageHead, { Block, Pending, Texte } from "@/components/PageHead";
+import DonForm from "@/components/DonForm";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/dons">) {
+  const { lang } = await params;
+  return { title: lang === "en" ? "Donate" : "Faire un don" };
+}
 
 export default async function Page({ params }: PageProps<"/[lang]/dons">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const fr = lang === "fr";
-  const c = dict[lang].common;
-
-  const fields: Field[] = fr
-    ? [
-        { name: "destination", label: "Destination du don", type: "select", required: true, options: [
-          { value: "congregation", label: "Communauté (Congrégation)" },
-          { value: "ecole", label: "École" },
-          { value: "cantine", label: "Cantine" } ] },
-        { name: "montant", label: "Montant", type: "number", required: true },
-        { name: "devise", label: "Devise", type: "select", required: true, options: [{ value: "XOF", label: "FCFA" }, { value: "EUR", label: "Euro" }] },
-        { name: "nom", label: "Nom et prénom", required: true },
-        { name: "email", label: "E-mail", type: "email", required: true },
-      ]
-    : [
-        { name: "destination", label: "Donation destination", type: "select", required: true, options: [
-          { value: "congregation", label: "Community (Congregation)" },
-          { value: "ecole", label: "School" },
-          { value: "cantine", label: "Canteen" } ] },
-        { name: "montant", label: "Amount", type: "number", required: true },
-        { name: "devise", label: "Currency", type: "select", required: true, options: [{ value: "XOF", label: "FCFA" }, { value: "EUR", label: "Euro" }] },
-        { name: "nom", label: "Full name", required: true },
-        { name: "email", label: "Email", type: "email", required: true },
-      ];
+  const d = await getSection("dons");
+  const enLigne = fedapayConfigured();
+  const moyens = list(d, "moyens");
+  const montants = s(d, "montants")
+    .split(/[,;\s]+/)
+    .map((x) => Number(x))
+    .filter((n) => Number.isInteger(n) && n >= 100);
 
   return (
     <>
-      <PageHead
-        eyebrow={fr ? "Soutenir" : "Support"}
-        photoName="dons"
-        title={fr ? "Faire un don" : "Donate"}
-        intro={fr ? "Soutenir les œuvres de la Congrégation, l'école ou la cantine." : "Support the works of the Congregation, the school or the canteen."}
-      />
-      <div className="mx-auto max-w-6xl px-4 pb-16">
-        <div className="mt-10 grid gap-3 sm:grid-cols-3">
-          <Tuile title={fr ? "Communauté" : "Community"} color={entityColor.congregation} name="don-congregation" small />
-          <Tuile title={fr ? "École" : "School"} color={entityColor.ecole} name="don-ecole" small />
-          <Tuile title={fr ? "Cantine" : "Canteen"} color={entityColor.cantine} name="don-cantine" small />
-        </div>
+      <PageHead eyebrow={fr ? "Soutenir" : "Support"} title={fr ? "Faire un don" : "Donate"} />
+      <div className="mx-auto max-w-4xl px-4 pb-16">
+        <Texte text={tr(d.intro, lang)} className="text-lg" />
+
+        {moyens.length > 0 && (
+          <ul className="mt-8 flex flex-wrap gap-2" aria-label={fr ? "Moyens de paiement" : "Payment methods"}>
+            {moyens.map((m) => (
+              <li key={m.id} title={tr(m.texte, lang)} className="rounded-full border border-trait px-4 py-1.5 text-sm">
+                {s(m, "nom")}
+              </li>
+            ))}
+          </ul>
+        )}
+
         <Block title={fr ? "Votre don" : "Your donation"}>
-          <DemandeForm
-            type="don"
-            fields={fields}
-            labels={{ send: c.send, consent: c.consent, thanks: c.thanks, error: fr ? "Envoi impossible, réessayez." : "Could not send, please retry." }}
-          />
-          <Pending>
-            {c.notConnected}{" "}
+          {!enLigne && (
+            <Pending>
+              {fr
+                ? "Le paiement en ligne n'est pas encore activé : votre promesse de don sera enregistrée et la Congrégation vous recontactera."
+                : "Online payment is not active yet: your pledge will be recorded and the Congregation will contact you."}
+            </Pending>
+          )}
+          {enLigne && fedapayMode() === "sandbox" && (
+            <Pending>{fr ? "Mode test : aucun paiement réel ne sera effectué." : "Test mode: no real payment will be made."}</Pending>
+          )}
+          <div className="mt-6">
+            <DonForm
+              lang={lang}
+              montants={montants}
+              destinations={list(d, "destinations").map((x) => ({ id: x.id, nom: tr(x.nom, lang), texte: tr(x.texte, lang) }))}
+              l={{
+                destination: fr ? "Je soutiens" : "I support",
+                montant: fr ? "Montant" : "Amount",
+                autre: fr ? "Montant de votre choix" : "Amount of your choice",
+                prenom: fr ? "Prénom" : "First name",
+                nom: fr ? "Nom" : "Last name",
+                email: fr ? "E-mail (pour le reçu)" : "Email (for the receipt)",
+                consent: dict[lang].common.consent,
+                payer: enLigne ? (fr ? "Continuer vers le paiement" : "Continue to payment") : fr ? "Enregistrer ma promesse de don" : "Record my pledge",
+                attente: fr ? "Un instant…" : "One moment…",
+                enregistre: fr ? "Merci ! Votre promesse de don est enregistrée. La Congrégation vous recontactera." : "Thank you! Your pledge has been recorded. The Congregation will contact you.",
+                erreur: fr ? "Envoi impossible, réessayez." : "Could not send, please retry.",
+              }}
+            />
+          </div>
+          <p className="text-xs text-gris">
             {fr
-              ? "Bénéficiaire institutionnel : la Congrégation des Oblats de Saint François de Sales. À confirmer : montants proposés, don régulier, don anonyme, reçu, affectation, éligibilité du Marathon."
-              : "Institutional beneficiary: the Congregation of the Oblates of St Francis de Sales. To be confirmed: suggested amounts, recurring gift, anonymous gift, receipt, allocation, Marathon eligibility."}
-          </Pending>
-        </Block>
-        <Block title={fr ? "Moyens de paiement à l'étude" : "Payment methods under study"}>
-          <p>
-            {fr
-              ? "Carte bancaire depuis la France et depuis le Bénin, MTN MoMo, Moov Money, Celtis, Visa et Mastercard, via un prestataire (FedaPay, KKiaPay, CinetPay, Stripe ou autre). La plateforme ne conserve aucune donnée complète de carte bancaire."
-              : "Bank card from France and Benin, MTN MoMo, Moov Money, Celtis, Visa and Mastercard, through a provider (FedaPay, KKiaPay, CinetPay, Stripe or other). The platform stores no full card data."}
+              ? "Le paiement se fait sur la page sécurisée de FedaPay. Le site ne voit ni ne conserve aucune donnée de carte ou de compte Mobile Money."
+              : "Payment takes place on FedaPay's secure page. The website never sees or stores any card or Mobile Money account data."}
           </p>
         </Block>
+
+        {tr(d.autres, lang) && (
+          <Block title={fr ? "Autres façons de donner" : "Other ways to give"}>
+            <Texte text={tr(d.autres, lang)} />
+          </Block>
+        )}
+        {tr(d.recu, lang) && (
+          <Block title={fr ? "Reçu et utilisation des dons" : "Receipts and use of donations"}>
+            <Texte text={tr(d.recu, lang)} />
+          </Block>
+        )}
       </div>
     </>
   );

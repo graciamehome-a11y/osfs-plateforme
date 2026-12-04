@@ -174,6 +174,68 @@ export const sections: SectionDef[] = [
     ],
   },
   {
+    id: "ecole",
+    label: "École",
+    description: "Établissements, filières et formations, calendrier scolaire et projets.",
+    fields: [intro],
+    lists: [
+      {
+        key: "etablissements",
+        label: "Établissements",
+        item: "Établissement",
+        titleKey: "nom",
+        fields: [
+          { key: "nom", label: "Nom", type: "i18n" },
+          {
+            key: "statut",
+            label: "Statut",
+            type: "select",
+            options: [
+              { value: "ouvert", label: "Ouvert" },
+              { value: "projet", label: "En projet" },
+            ],
+          },
+          { key: "lieu", label: "Lieu", type: "i18n" },
+          { key: "presentation", label: "Présentation", type: "i18n-long" },
+          { key: "filieres", label: "Filières et formations", type: "i18n-long", help: "Une filière par paragraphe." },
+          { key: "admission", label: "Admission et frais", type: "i18n-long" },
+          { key: "contact", label: "Contact", type: "text" },
+        ],
+      },
+      {
+        key: "calendrier",
+        label: "Calendrier scolaire",
+        item: "Date",
+        titleKey: "libelle",
+        fields: [
+          { key: "libelle", label: "Événement", type: "i18n" },
+          { key: "debut", label: "Date (ou début)", type: "date" },
+          { key: "fin", label: "Fin (facultatif)", type: "date" },
+        ],
+      },
+      {
+        key: "projets",
+        label: "Projets",
+        item: "Projet",
+        titleKey: "titre",
+        fields: [
+          { key: "titre", label: "Titre", type: "i18n" },
+          {
+            key: "statut",
+            label: "Avancement",
+            type: "select",
+            options: [
+              { value: "annonce", label: "Annoncé" },
+              { value: "en_cours", label: "En cours" },
+              { value: "realise", label: "Réalisé" },
+            ],
+          },
+          { key: "texte", label: "Description", type: "i18n-long" },
+        ],
+      },
+    ],
+  },
+  {
     id: "legal",
     label: "Mentions légales et confidentialité",
     description: "Textes des pages Mentions légales et Politique de confidentialité.",

@@ -13,11 +13,11 @@ export default function Header({ lang }: { lang: Locale }) {
           <Image src="/blason.png" alt="Blason des OSFS" width={42} height={50} priority className="h-12 w-auto" />
           <span className="leading-tight">
             <span className="block font-serif text-xl font-semibold text-bordeaux tracking-wide">OSFS</span>
-            <span className="hidden sm:block text-[11px] text-gris">{t.siteName}</span>
+            <span className="hidden sm:block lg:hidden xl:block text-[11px] text-gris">{t.siteName}</span>
           </span>
         </Link>
 
-        <nav aria-label="Principal" className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Principal" className="hidden lg:flex items-center gap-5 xl:gap-6 whitespace-nowrap">
           {routes
             .filter((r) => r !== "dons")
             .map((r) => (
@@ -26,7 +26,7 @@ export default function Header({ lang }: { lang: Locale }) {
                 href={`/${lang}/${r}`}
                 className="text-[13px] font-semibold uppercase tracking-wide text-bordeaux hover:text-or"
               >
-                {t.nav[r]}
+                {r === "cantine" ? (lang === "fr" ? "Cantine" : "Canteen") : r === "marathon" ? "Marathon" : t.nav[r]}
               </Link>
             ))}
         </nav>

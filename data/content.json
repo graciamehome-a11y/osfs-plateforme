@@ -314,5 +314,137 @@
         }
       }
     ]
+  },
+  "ecole": {
+    "intro": {
+      "fr": "Les Oblats de Saint François de Sales sont engagés depuis 1987 à Parakou dans l'éducation des jeunes, dans l'esprit de saint François de Sales : former le cœur autant que l'intelligence.",
+      "en": "The Oblates of St Francis de Sales have been involved in youth education in Parakou since 1987, in the spirit of Saint Francis de Sales: forming the heart as much as the mind."
+    },
+    "etablissements": [
+      {
+        "id": "complexe",
+        "nom": {
+          "fr": "Complexe scolaire Saint François de Sales",
+          "en": "Saint François de Sales school complex"
+        },
+        "statut": "ouvert",
+        "lieu": {
+          "fr": "Parakou, Bénin",
+          "en": "Parakou, Benin"
+        },
+        "presentation": {
+          "fr": "Établissement animé par les Oblats, avec une pastorale scolaire qui associe la spiritualité salésienne au soutien éducatif des enfants et des adolescents.",
+          "en": "A school run by the Oblates, whose pastoral care combines Salesian spirituality with educational support for children and teenagers."
+        },
+        "filieres": {
+          "fr": "[À COMPLÉTER] Niveaux et classes proposés (maternelle, primaire, collège…).",
+          "en": "[TO BE COMPLETED] Levels and classes offered (nursery, primary, secondary…)."
+        },
+        "admission": {
+          "fr": "[À COMPLÉTER] Conditions d'admission, pièces à fournir et frais de scolarité.",
+          "en": "[TO BE COMPLETED] Admission requirements, documents and tuition fees."
+        },
+        "contact": "[À COMPLÉTER]"
+      },
+      {
+        "id": "salesianum",
+        "nom": {
+          "fr": "Salésianum de Baka",
+          "en": "Salésianum de Baka"
+        },
+        "statut": "projet",
+        "lieu": {
+          "fr": "Baka, Parakou, Bénin",
+          "en": "Baka, Parakou, Benin"
+        },
+        "presentation": {
+          "fr": "Centre de formation de jeunes et foyer d'étudiants, pour améliorer les conditions de vie et d'études d'environ 150 jeunes, notamment issus de milieux défavorisés. Terrain d'environ 5 hectares fourni par les OSFS.",
+          "en": "A youth formation centre and student residence, to improve living and study conditions for about 150 young people, especially from disadvantaged backgrounds. About 5 hectares of land provided by the OSFS."
+        },
+        "filieres": {
+          "fr": "[À COMPLÉTER] Formations proposées.",
+          "en": "[TO BE COMPLETED] Training offered."
+        },
+        "admission": {
+          "fr": "",
+          "en": ""
+        },
+        "contact": ""
+      },
+      {
+        "id": "lycee",
+        "nom": {
+          "fr": "Lycée technique et professionnel SFS",
+          "en": "SFS technical and vocational high school"
+        },
+        "statut": "projet",
+        "lieu": {
+          "fr": "[À COMPLÉTER]",
+          "en": "[TO BE COMPLETED]"
+        },
+        "presentation": {
+          "fr": "[À COMPLÉTER] Présentation du futur lycée technique et professionnel.",
+          "en": "[TO BE COMPLETED] Presentation of the future technical and vocational high school."
+        },
+        "filieres": {
+          "fr": "[À COMPLÉTER] Filières techniques et professionnelles prévues.",
+          "en": "[TO BE COMPLETED] Planned technical and vocational programmes."
+        },
+        "admission": {
+          "fr": "",
+          "en": ""
+        },
+        "contact": ""
+      }
+    ],
+    "calendrier": [
+      {
+        "id": "cal-todo",
+        "libelle": {
+          "fr": "[À COMPLÉTER] Rentrée, vacances, examens de l'année scolaire 2026-2027",
+          "en": "[TO BE COMPLETED] Start of term, holidays, exams for the 2026-2027 school year"
+        },
+        "debut": "",
+        "fin": ""
+      }
+    ],
+    "projets": [
+      {
+        "id": "ecole-college",
+        "titre": {
+          "fr": "École et collège",
+          "en": "School and college"
+        },
+        "statut": "en_cours",
+        "texte": {
+          "fr": "Développement de l'école et du collège du complexe scolaire.",
+          "en": "Development of the school complex's primary and secondary school."
+        }
+      },
+      {
+        "id": "informatique",
+        "titre": {
+          "fr": "Salle informatique",
+          "en": "Computer room"
+        },
+        "statut": "annonce",
+        "texte": {
+          "fr": "Équipement d'une salle informatique au profit des élèves du complexe scolaire.",
+          "en": "Equipping a computer room for the pupils of the school complex."
+        }
+      },
+      {
+        "id": "gymnase",
+        "titre": {
+          "fr": "Gymnase multisport et foyer d'étudiantes à Baka",
+          "en": "Multisport gym and female students' residence at Baka"
+        },
+        "statut": "annonce",
+        "texte": {
+          "fr": "Projets annoncés au Salésianum de Baka.",
+          "en": "Projects announced at the Salésianum de Baka."
+        }
+      }
+    ]
   }
 }

@@ -24,6 +24,10 @@ export async function POST(request: Request) {
     data[k.slice(0, 40)] = v.slice(0, 4000);
   }
 
+  if (type === "marathon" && data.regles !== "on") {
+    return NextResponse.json({ ok: false }, { status: 422 });
+  }
+
   if (type === "cantine") {
     const date = data.date ?? "";
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || data.regles !== "on") {

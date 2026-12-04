@@ -548,5 +548,215 @@
       }
     ],
     "bloquees": []
+  },
+  "marathon": {
+    "presentation": {
+      "fr": "Lancé en 2007 par les Oblats de Saint François de Sales, le Marathon salésien de Parakou associe la course, la prière et la réflexion. Il réunit chaque année environ un millier de coureurs venus de plusieurs pays.\n\n« Il faut tout faire par amour, et rien par force. » Saint François de Sales",
+      "en": "Launched in 2007 by the Oblates of St Francis de Sales, the Salesian Marathon of Parakou combines running, prayer and reflection. Each year it brings together about a thousand runners from several countries.\n\n“Do everything through love, nothing through force.” Saint Francis de Sales"
+    },
+    "prochaine_titre": {
+      "fr": "[À COMPLÉTER] Prochaine édition",
+      "en": "[TO BE COMPLETED] Next edition"
+    },
+    "prochaine_date": "",
+    "lieu": {
+      "fr": "Parakou, Bénin",
+      "en": "Parakou, Benin"
+    },
+    "inscriptions_ouvertes": true,
+    "inscriptions": {
+      "fr": "Remplissez le formulaire ci-dessous : l'organisation confirme votre inscription et vous indique comment régler les frais.\n\n[À COMPLÉTER] Pièces à fournir, date limite, retrait des dossards, paiement en ligne ou sur place.",
+      "en": "Fill in the form below: the organisers will confirm your registration and tell you how to pay the fee.\n\n[TO BE COMPLETED] Documents required, deadline, bib collection, online or on-site payment."
+    },
+    "contact": "(+229) 97 39 79 40",
+    "chiffres": [
+      {
+        "id": "c1",
+        "valeur": "2007",
+        "libelle": {
+          "fr": "Première édition",
+          "en": "First edition"
+        }
+      },
+      {
+        "id": "c2",
+        "valeur": "≈ 1 000",
+        "libelle": {
+          "fr": "Coureurs",
+          "en": "Runners"
+        }
+      },
+      {
+        "id": "c3",
+        "valeur": "5",
+        "libelle": {
+          "fr": "Courses",
+          "en": "Races"
+        }
+      }
+    ],
+    "courses": [
+      {
+        "id": "5k",
+        "distance": "5 km",
+        "nom": {
+          "fr": "Course Kids",
+          "en": "Kids race"
+        },
+        "prix_benin": 3000,
+        "prix_ext": 13120,
+        "depart": "[À COMPLÉTER]",
+        "details": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      {
+        "id": "10k",
+        "distance": "10 km",
+        "nom": {
+          "fr": "Course Junior",
+          "en": "Junior race"
+        },
+        "prix_benin": 3000,
+        "prix_ext": 17715,
+        "depart": "[À COMPLÉTER]",
+        "details": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      {
+        "id": "21k",
+        "distance": "21,1 km",
+        "nom": {
+          "fr": "Semi-marathon",
+          "en": "Half marathon"
+        },
+        "prix_benin": 4000,
+        "prix_ext": 19680,
+        "depart": "[À COMPLÉTER]",
+        "details": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      {
+        "id": "42k",
+        "distance": "42,195 km",
+        "nom": {
+          "fr": "Grand marathon",
+          "en": "Full marathon"
+        },
+        "prix_benin": 5000,
+        "prix_ext": 32800,
+        "depart": "[À COMPLÉTER]",
+        "details": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      {
+        "id": "42duo",
+        "distance": "42,195 km",
+        "nom": {
+          "fr": "Marathon duo",
+          "en": "Duo marathon"
+        },
+        "prix_benin": 5000,
+        "prix_ext": 32800,
+        "depart": "[À COMPLÉTER]",
+        "details": {
+          "fr": "Le parcours se court à deux, en relais.",
+          "en": "The course is run by two people, as a relay."
+        }
+      }
+    ],
+    "regles": [
+      {
+        "id": "rg1",
+        "texte": {
+          "fr": "Une inscription n'est valable qu'après confirmation par l'organisation et paiement des frais.",
+          "en": "A registration is valid only once confirmed by the organisers and the fee is paid."
+        }
+      },
+      {
+        "id": "rg2",
+        "texte": {
+          "fr": "[À COMPLÉTER] Âge minimum par course, certificat médical, port du dossard, ravitaillements, temps limite, abandon, droit à l'image.",
+          "en": "[TO BE COMPLETED] Minimum age per race, medical certificate, bib, refreshment points, time limit, withdrawal, image rights."
+        }
+      }
+    ],
+    "editions": [
+      {
+        "id": "e16",
+        "titre": {
+          "fr": "16e édition",
+          "en": "16th edition"
+        },
+        "date": "2024-02-10",
+        "annee": "",
+        "texte": {
+          "fr": "Environ 1 100 participants, avec des athlètes de plusieurs pays.",
+          "en": "About 1,100 participants, with athletes from several countries."
+        },
+        "lien": "https://desaleswa.org/resultats-marathon/"
+      },
+      {
+        "id": "e15",
+        "titre": {
+          "fr": "15e édition",
+          "en": "15th edition"
+        },
+        "date": "2023-02-11",
+        "annee": "",
+        "texte": {
+          "fr": "",
+          "en": ""
+        },
+        "lien": ""
+      },
+      {
+        "id": "e14",
+        "titre": {
+          "fr": "14e édition",
+          "en": "14th edition"
+        },
+        "date": "2022-02-12",
+        "annee": "",
+        "texte": {
+          "fr": "",
+          "en": ""
+        },
+        "lien": ""
+      },
+      {
+        "id": "e1",
+        "titre": {
+          "fr": "Première édition",
+          "en": "First edition"
+        },
+        "date": "",
+        "annee": "2007",
+        "texte": {
+          "fr": "",
+          "en": ""
+        },
+        "lien": ""
+      }
+    ],
+    "sponsors": [
+      {
+        "id": "boa",
+        "nom": "BOA Bénin",
+        "niveau": {
+          "fr": "Sponsor, édition 2023",
+          "en": "Sponsor, 2023 edition"
+        },
+        "url": "",
+        "logo": ""
+      }
+    ]
   }
 }

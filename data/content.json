@@ -174,7 +174,9 @@
           "fr": "[À COMPLÉTER]",
           "en": "[TO BE COMPLETED]"
         },
-        "contact": ""
+        "contact": "",
+        "lat": "9.3220",
+        "lng": "2.6140"
       },
       {
         "id": "aumonerie-augustin",
@@ -196,7 +198,9 @@
           "fr": "[À COMPLÉTER]",
           "en": "[TO BE COMPLETED]"
         },
-        "contact": ""
+        "contact": "",
+        "lat": "",
+        "lng": ""
       },
       {
         "id": "baka-paroisse",
@@ -218,7 +222,9 @@
           "fr": "[À COMPLÉTER]",
           "en": "[TO BE COMPLETED]"
         },
-        "contact": ""
+        "contact": "",
+        "lat": "9.3303",
+        "lng": "2.6603"
       },
       {
         "id": "baka-communaute",
@@ -240,7 +246,9 @@
           "fr": "[À COMPLÉTER]",
           "en": "[TO BE COMPLETED]"
         },
-        "contact": ""
+        "contact": "",
+        "lat": "9.3303",
+        "lng": "2.6603"
       },
       {
         "id": "okedama-communaute",
@@ -262,7 +270,9 @@
           "fr": "[À COMPLÉTER]",
           "en": "[TO BE COMPLETED]"
         },
-        "contact": ""
+        "contact": "",
+        "lat": "9.3220",
+        "lng": "2.6140"
       },
       {
         "id": "djougou",
@@ -284,10 +294,176 @@
           "fr": "[À COMPLÉTER]",
           "en": "[TO BE COMPLETED]"
         },
-        "contact": ""
+        "contact": "",
+        "lat": "9.7107",
+        "lng": "1.6652"
       }
     ],
-    "celebrations": []
+    "celebrations": [],
+    "jalons": [
+      {
+        "id": "j1817",
+        "annee": "1817",
+        "texte": {
+          "fr": "Naissance de Louis Brisson à Plancy",
+          "en": "Louis Brisson is born in Plancy"
+        }
+      },
+      {
+        "id": "j1840",
+        "annee": "1840",
+        "texte": {
+          "fr": "Ordination sacerdotale de l'abbé Brisson (19 décembre)",
+          "en": "Father Brisson is ordained a priest (19 December)"
+        }
+      },
+      {
+        "id": "j1871",
+        "annee": "1871",
+        "texte": {
+          "fr": "Premiers vœux des Oblates (11 octobre)",
+          "en": "First vows of the Oblate Sisters (11 October)"
+        }
+      },
+      {
+        "id": "j1873",
+        "annee": "1873",
+        "texte": {
+          "fr": "Premier noviciat des Oblats au collège Saint-Bernard, à Troyes (12 octobre)",
+          "en": "First Oblate novitiate at Saint-Bernard college, Troyes (12 October)"
+        }
+      },
+      {
+        "id": "j1875",
+        "annee": "1875",
+        "texte": {
+          "fr": "Bref laudatif : la congrégation relève directement du Souverain Pontife (24 décembre)",
+          "en": "Brief of praise: the congregation comes under the Pope's direct jurisdiction (24 December)"
+        }
+      },
+      {
+        "id": "j1876",
+        "annee": "1876",
+        "texte": {
+          "fr": "Premiers vœux des Oblats ; Louis Brisson premier supérieur (27 août)",
+          "en": "First vows of the Oblates; Louis Brisson first superior (27 August)"
+        }
+      },
+      {
+        "id": "j1904",
+        "annee": "1904",
+        "texte": {
+          "fr": "Les lois françaises dispersent les Oblats en Europe, puis dans le monde",
+          "en": "French laws scatter the Oblates across Europe, then the world"
+        }
+      },
+      {
+        "id": "j2007",
+        "annee": "2007",
+        "texte": {
+          "fr": "Premier Marathon salésien de Parakou",
+          "en": "First Salesian Marathon of Parakou"
+        }
+      }
+    ],
+    "responsables": [
+      {
+        "id": "provincial",
+        "nom": "Père Symphorien Noudéhou Gbaguidi",
+        "fonction": {
+          "fr": "Supérieur provincial (nommé le 24 mai 2022)",
+          "en": "Provincial superior (appointed 24 May 2022)"
+        },
+        "photo": ""
+      },
+      {
+        "id": "ametodou",
+        "nom": "Père Luc Amétodou",
+        "fonction": {
+          "fr": "Conseiller provincial, assistant provincial",
+          "en": "Provincial councillor, provincial assistant"
+        },
+        "photo": ""
+      },
+      {
+        "id": "mollard",
+        "nom": "Père Thierry Mollard",
+        "fonction": {
+          "fr": "Conseiller provincial",
+          "en": "Provincial councillor"
+        },
+        "photo": ""
+      },
+      {
+        "id": "lecoin",
+        "nom": "Père Bruno Lecoin",
+        "fonction": {
+          "fr": "Conseiller provincial",
+          "en": "Provincial councillor"
+        },
+        "photo": ""
+      },
+      {
+        "id": "tawema",
+        "nom": "Père Oscar Tawema",
+        "fonction": {
+          "fr": "Conseiller provincial",
+          "en": "Provincial councillor"
+        },
+        "photo": ""
+      }
+    ],
+    "galerie": [
+      {
+        "id": "g1",
+        "url": "https://desaleswa.org/wp-content/uploads/2024/10/WhatsApp-Image-2024-10-11-a-22.44.51_b5b8b538.jpg",
+        "legende": {
+          "fr": "Fidèles rassemblés à Parakou",
+          "en": "Faithful gathered in Parakou"
+        }
+      },
+      {
+        "id": "g2",
+        "url": "https://desaleswa.org/wp-content/uploads/2024/10/WhatsApp-Image-2024-10-11-a-22.44.50_2f37db9a-1.jpg",
+        "legende": {
+          "fr": "Une célébration à Parakou",
+          "en": "A celebration in Parakou"
+        }
+      },
+      {
+        "id": "g3",
+        "url": "https://desaleswa.org/wp-content/uploads/2024/10/WhatsApp-Image-2024-10-11-a-22.44.50_0fac8d1a.jpg",
+        "legende": {
+          "fr": "La communauté réunie",
+          "en": "The community gathered"
+        }
+      },
+      {
+        "id": "g4",
+        "url": "https://desaleswa.org/wp-content/uploads/2024/10/WhatsApp-Image-2024-10-11-a-22.44.50_49b1fe25.jpg",
+        "legende": {
+          "fr": "Fidèles et religieuses",
+          "en": "Faithful and sisters"
+        }
+      },
+      {
+        "id": "g5",
+        "url": "https://daabaaru.bj/storage/app/resources/resize/1200_0_auto/img_167dbb1eadf1498ff3d63f4c32af2d62.jpeg",
+        "legende": {
+          "fr": "Complexe scolaire Saint François de Sales, Parakou",
+          "en": "Saint Francis de Sales school complex, Parakou"
+        }
+      },
+      {
+        "id": "g6",
+        "url": "https://desaleswa.org/wp-content/uploads/2024/02/IMG-20240210-WA0113.jpg",
+        "legende": {
+          "fr": "Marathon salésien de Parakou",
+          "en": "Salesian Marathon of Parakou"
+        }
+      }
+    ],
+    "membres": []
   },
   "formation": {
     "intro": {

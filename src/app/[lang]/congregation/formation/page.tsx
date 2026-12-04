@@ -30,18 +30,26 @@ export default async function Page({ params }: PageProps<"/[lang]/congregation/f
             {p}
           </p>
         ))}
-        {/* Frise des étapes */}
-        <ol className="mt-14 flex flex-wrap items-start justify-center gap-6 md:gap-0">
+        {/* Les trois étapes, en cartes : un clic mène au détail plus bas. */}
+        <ol className="mt-14 grid gap-5 text-left md:grid-cols-3">
           {etapes.map((e, i) => (
-            <li key={e.id} className="flex items-start">
-              <a href={`#${e.id}`} data-reveal style={{ "--d": `${i * 180}ms` } as React.CSSProperties} className="group flex w-44 flex-col items-center gap-3">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-or font-serif text-2xl font-bold text-or-fonce transition-all duration-500 group-hover:scale-110 group-hover:bg-encre group-hover:text-white">
-                  {i + 1}
+            <li key={e.id}>
+              <a
+                href={`#${e.id}`}
+                data-reveal
+                style={{ "--d": `${i * 150}ms` } as React.CSSProperties}
+                className="group block h-full rounded-xl border border-trait border-t-4 border-t-or bg-white p-7 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.35)]"
+              >
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-or-fonce">
+                  {fr ? "Étape" : "Stage"} {i + 1}
                 </span>
-                <span className="font-serif text-xl font-semibold text-encre">{tr(e.titre, lang)}</span>
-                <span className="text-sm text-gris">{verbes[lang][i] ?? ""}</span>
+                <span className="mt-2 block font-serif text-2xl font-bold text-encre">{tr(e.titre, lang)}</span>
+                <span className="manuscrit mt-1 block text-3xl text-or">{verbes[lang][i] ?? ""}</span>
+                <span className="mt-4 block text-sm text-gris">{isTodo(tr(e.duree, lang)) ? "" : tr(e.duree, lang)}</span>
+                <span className="mt-4 inline-block text-sm font-semibold text-encre transition-transform duration-500 group-hover:translate-x-1.5">
+                  {fr ? "Découvrir" : "Read more"} →
+                </span>
               </a>
-              {i < etapes.length - 1 && <span aria-hidden className="mt-7 hidden text-2xl text-gris-clair md:block">→</span>}
             </li>
           ))}
         </ol>
@@ -80,7 +88,7 @@ export default async function Page({ params }: PageProps<"/[lang]/congregation/f
       {/* Maître de vocation */}
       <Section id="vocation" separateur>
         <div data-reveal="zoom" className="grid items-center gap-10 rounded-2xl p-8 shadow-[0_30px_70px_-30px_rgba(18,51,94,0.5)] md:grid-cols-[220px_1fr] md:p-14">
-          <Photo alt="" className="mx-auto h-52 w-52 rounded-full" label={`${fr ? "Portrait" : "Portrait"} ${todo}`} />
+          <Photo alt="" className="mx-auto h-60 w-48 rounded-xl" label={`${fr ? "Portrait" : "Portrait"} ${todo}`} />
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-or-fonce">{fr ? "Tu te poses la question ?" : "Are you wondering?"}</p>
             <h2 className="mt-2 text-3xl font-bold text-encre md:text-4xl">{fr ? <>Rencontrer le <em>maître de vocation</em></> : <>Meet the <em>vocation director</em></>}</h2>

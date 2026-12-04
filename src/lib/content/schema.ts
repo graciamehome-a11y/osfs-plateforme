@@ -115,7 +115,7 @@ export const sections: SectionDef[] = [
   {
     id: "congregation",
     label: "Congrégation",
-    description: "Présentation, histoire, spiritualité, charisme, activités, responsables, communautés et paroisses.",
+    description: "Présentation, histoire et dates clés, spiritualité, charisme, leadership, communautés (avec carte), œuvres, célébrations, photos et fiches des membres.",
     fields: [
       intro,
       { key: "histoire", label: "Fondation et histoire", type: "i18n-long" },
@@ -150,6 +150,8 @@ export const sections: SectionDef[] = [
           { key: "description", label: "Présentation", type: "i18n-long" },
           { key: "horaires", label: "Horaires (messes, accueil)", type: "i18n-long" },
           { key: "contact", label: "Contact", type: "text" },
+          { key: "lat", label: "Latitude (carte)", type: "text", help: "Ex. 9.3220. Trouver le point sur openstreetmap.org, clic droit > Afficher l'adresse." },
+          { key: "lng", label: "Longitude (carte)", type: "text", help: "Ex. 2.6140." },
         ],
       },
       {
@@ -162,6 +164,51 @@ export const sections: SectionDef[] = [
           { key: "date", label: "Date", type: "date" },
           { key: "heure", label: "Heure", type: "text" },
           { key: "lieu", label: "Lieu", type: "i18n" },
+        ],
+      },
+      {
+        key: "jalons",
+        label: "Fondation et histoire : dates clés",
+        item: "Date clé",
+        titleKey: "annee",
+        fields: [
+          { key: "annee", label: "Année", type: "text" },
+          { key: "texte", label: "Événement", type: "i18n" },
+        ],
+      },
+      {
+        key: "responsables",
+        label: "Leadership : responsables",
+        item: "Responsable",
+        titleKey: "nom",
+        fields: [
+          { key: "nom", label: "Nom", type: "text" },
+          { key: "fonction", label: "Fonction", type: "i18n" },
+          { key: "photo", label: "Photo (adresse de l'image)", type: "url" },
+        ],
+      },
+      {
+        key: "galerie",
+        label: "Photographies",
+        item: "Photo",
+        titleKey: "legende",
+        fields: [
+          { key: "url", label: "Adresse de l'image", type: "url" },
+          { key: "legende", label: "Légende", type: "i18n" },
+        ],
+      },
+      {
+        key: "membres",
+        label: "Membres : fiches d'identification (célébret)",
+        item: "Membre",
+        titleKey: "nom",
+        fields: [
+          { key: "nom", label: "Nom", type: "text" },
+          { key: "fonction", label: "Fonction ou statut", type: "i18n" },
+          { key: "communaute", label: "Communauté", type: "text" },
+          { key: "photo", label: "Photo (adresse de l'image)", type: "url" },
+          { key: "celebret", label: "Célébret : référence ou validité", type: "text", help: "Forme exacte à confirmer avec la Congrégation." },
+          { key: "publie", label: "Fiche publiée", type: "bool" },
         ],
       },
     ],

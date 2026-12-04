@@ -1,14 +1,19 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n";
 import { dict } from "@/lib/dict";
-import PageHead, { Block, Pending } from "@/components/PageHead";
+import { getSection } from "@/lib/content/store";
+import { s, tr } from "@/lib/content/read";
+import PageHead, { Block, Fiche } from "@/components/PageHead";
 import DemandeForm, { type Field } from "@/components/DemandeForm";
+
+export const metadata = { title: "Contact" };
 
 export default async function Page({ params }: PageProps<"/[lang]/contact">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const fr = lang === "fr";
   const c = dict[lang].common;
+  const site = await getSection("site");
   const fields: Field[] = [
     { name: "nom", label: fr ? "Nom et prénom" : "Full name", required: true },
     { name: "email", label: fr ? "E-mail" : "Email", type: "email", required: true },
@@ -17,23 +22,27 @@ export default async function Page({ params }: PageProps<"/[lang]/contact">) {
   return (
     <>
       <PageHead eyebrow={fr ? "Nous joindre" : "Get in touch"} title="Contact" />
-      <div className="mx-auto max-w-6xl px-4 pb-16">
+      <div className="mx-auto max-w-4xl px-4 pb-16">
+        <div className="mt-6">
+          <Fiche
+            items={[
+              [fr ? "Adresse" : "Address", tr(site.adresse, lang)],
+              ["E-mail", s(site, "email")],
+              [fr ? "Téléphone" : "Phone", s(site, "telephone")],
+            ]}
+          />
+        </div>
         <Block title={fr ? "Nous écrire" : "Write to us"}>
           <DemandeForm
             type="contact"
             fields={fields}
-            labels={{ send: c.send, consent: c.consent, thanks: c.thanks, error: fr ? "Envoi impossible, réessayez." : "Could not send, please retry." }}
+            labels={{
+              send: c.send,
+              consent: c.consent,
+              thanks: fr ? "Message envoyé. Nous vous répondrons par e-mail." : "Message sent. We will reply by email.",
+              error: fr ? "Envoi impossible, réessayez." : "Could not send, please retry.",
+            }}
           />
-          <Pending>
-            {fr ? "Coordonnées officielles à fournir par l'institution." : "Official contact details to be supplied by the institution."}
-          </Pending>
-        </Block>
-        <Block title={fr ? "Mentions légales et confidentialité" : "Legal notice and privacy"}>
-          <Pending>
-            {fr
-              ? "Mentions légales, politique de confidentialité, durées de conservation et entité responsable des données : à définir et valider par l'institution."
-              : "Legal notice, privacy policy, retention periods and data controller: to be defined and validated by the institution."}
-          </Pending>
         </Block>
       </div>
     </>

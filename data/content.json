@@ -204,5 +204,115 @@
         "contact": ""
       }
     ]
+  },
+  "formation": {
+    "intro": {
+      "fr": "Devenir Oblat de Saint François de Sales, prêtre ou frère, se prépare pas à pas. La formation se déroule en trois grandes étapes, chacune accompagnée par un formateur. Elle aide le jeune à discerner l'appel de Dieu et à vivre l'esprit de saint François de Sales.\n\n[À COMPLÉTER] Présentation de la formation validée par la Congrégation.",
+      "en": "Becoming an Oblate of St Francis de Sales, as a priest or brother, is prepared step by step. Formation takes place in three main stages, each guided by a formator. It helps the young man discern God's call and live the spirit of Saint Francis de Sales.\n\n[TO BE COMPLETED] Presentation of formation validated by the Congregation."
+    },
+    "vocation_nom": "[À COMPLÉTER]",
+    "vocation_contact": "[À COMPLÉTER]",
+    "vocation_lieu": {
+      "fr": "[À COMPLÉTER]",
+      "en": "[TO BE COMPLETED]"
+    },
+    "vocation_jours": {
+      "fr": "[À COMPLÉTER]",
+      "en": "[TO BE COMPLETED]"
+    },
+    "vocation_heures": {
+      "fr": "[À COMPLÉTER]",
+      "en": "[TO BE COMPLETED]"
+    },
+    "vocation_texte": {
+      "fr": "Tu te poses la question de la vie religieuse ou du sacerdoce ? Le maître de vocation t'accueille pour en parler, sans engagement.",
+      "en": "Are you wondering about religious life or the priesthood? The vocation director will welcome you to talk about it, with no commitment."
+    },
+    "etapes": [
+      {
+        "id": "postulat",
+        "titre": {
+          "fr": "Le postulat",
+          "en": "Postulancy"
+        },
+        "quoi": {
+          "fr": "Première étape de la vie en communauté. Le jeune partage la vie des Oblats, la prière et les études, tout en poursuivant son discernement.",
+          "en": "The first stage of community life. The young man shares the life of the Oblates, their prayer and studies, while continuing his discernment."
+        },
+        "but": {
+          "fr": "Vérifier, avec l'aide des formateurs, que l'appel à la vie religieuse est réel, et se préparer à entrer au noviciat.",
+          "en": "To check, with the help of the formators, that the call to religious life is real, and to prepare to enter the novitiate."
+        },
+        "duree": {
+          "fr": "[À COMPLÉTER]",
+          "en": "[TO BE COMPLETED]"
+        },
+        "lieu": {
+          "fr": "[À COMPLÉTER]",
+          "en": "[TO BE COMPLETED]"
+        },
+        "maitre": "[À COMPLÉTER]",
+        "quotidien": {
+          "fr": "[À COMPLÉTER] Horaire type d'une journée (prière, études, travail, vie fraternelle, sport).",
+          "en": "[TO BE COMPLETED] A typical day (prayer, studies, work, community life, sport)."
+        }
+      },
+      {
+        "id": "noviciat",
+        "titre": {
+          "fr": "Le noviciat",
+          "en": "The novitiate"
+        },
+        "quoi": {
+          "fr": "Temps d'initiation à la vie religieuse oblate, centré sur la prière, l'étude des Constitutions et de la spiritualité salésienne. Il se conclut par la première profession religieuse.",
+          "en": "A time of initiation into Oblate religious life, centred on prayer and the study of the Constitutions and Salesian spirituality. It ends with the first religious profession."
+        },
+        "but": {
+          "fr": "Connaître la congrégation de l'intérieur et s'engager par les vœux de pauvreté, de chasteté et d'obéissance.",
+          "en": "To know the congregation from within and to commit through the vows of poverty, chastity and obedience."
+        },
+        "duree": {
+          "fr": "[À COMPLÉTER]",
+          "en": "[TO BE COMPLETED]"
+        },
+        "lieu": {
+          "fr": "Noviciat des Oblats, Parakou (Bénin)",
+          "en": "Oblate novitiate, Parakou (Benin)"
+        },
+        "maitre": "[À COMPLÉTER] Maître des novices",
+        "quotidien": {
+          "fr": "[À COMPLÉTER] Horaire type d'une journée au noviciat.",
+          "en": "[TO BE COMPLETED] A typical day at the novitiate."
+        }
+      },
+      {
+        "id": "scolasticat",
+        "titre": {
+          "fr": "Le scolasticat",
+          "en": "The scholasticate"
+        },
+        "quoi": {
+          "fr": "Après la première profession, les jeunes Oblats poursuivent leurs études de philosophie et de théologie, tout en vivant en communauté et en s'engageant dans l'apostolat.",
+          "en": "After first profession, young Oblates continue their studies in philosophy and theology, while living in community and taking part in apostolic work."
+        },
+        "but": {
+          "fr": "Se préparer aux vœux perpétuels et, pour ceux qui y sont appelés, à l'ordination sacerdotale.",
+          "en": "To prepare for perpetual vows and, for those called to it, for priestly ordination."
+        },
+        "duree": {
+          "fr": "[À COMPLÉTER]",
+          "en": "[TO BE COMPLETED]"
+        },
+        "lieu": {
+          "fr": "Scolasticat Saint-François-de-Sales, Abidjan (Côte d'Ivoire)",
+          "en": "Saint Francis de Sales scholasticate, Abidjan (Côte d'Ivoire)"
+        },
+        "maitre": "[À COMPLÉTER]",
+        "quotidien": {
+          "fr": "[À COMPLÉTER] Horaire type d'une journée au scolasticat.",
+          "en": "[TO BE COMPLETED] A typical day at the scholasticate."
+        }
+      }
+    ]
   }
 }

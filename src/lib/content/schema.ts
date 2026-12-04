@@ -143,6 +143,37 @@ export const sections: SectionDef[] = [
     ],
   },
   {
+    id: "formation",
+    label: "Formation",
+    description: "Les étapes de la formation religieuse et le bloc « Maître de vocation ».",
+    fields: [
+      intro,
+      { key: "vocation_nom", label: "Maître de vocation : nom", type: "text" },
+      { key: "vocation_contact", label: "Maître de vocation : téléphone / e-mail", type: "text" },
+      { key: "vocation_lieu", label: "Maître de vocation : lieu de réception", type: "i18n" },
+      { key: "vocation_jours", label: "Maître de vocation : jours de réception", type: "i18n" },
+      { key: "vocation_heures", label: "Maître de vocation : heures de réception", type: "i18n" },
+      { key: "vocation_texte", label: "Maître de vocation : message aux jeunes", type: "i18n-long" },
+    ],
+    lists: [
+      {
+        key: "etapes",
+        label: "Étapes de la formation",
+        item: "Étape",
+        titleKey: "titre",
+        fields: [
+          { key: "titre", label: "Nom de l'étape", type: "i18n" },
+          { key: "quoi", label: "Ce que c'est", type: "i18n-long" },
+          { key: "but", label: "Le but", type: "i18n-long" },
+          { key: "duree", label: "Durée", type: "i18n" },
+          { key: "lieu", label: "Lieu", type: "i18n" },
+          { key: "maitre", label: "Maître responsable", type: "text" },
+          { key: "quotidien", label: "Le quotidien des formés", type: "i18n-long" },
+        ],
+      },
+    ],
+  },
+  {
     id: "legal",
     label: "Mentions légales et confidentialité",
     description: "Textes des pages Mentions légales et Politique de confidentialité.",

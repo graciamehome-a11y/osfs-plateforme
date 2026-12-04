@@ -16,6 +16,7 @@ export const entityColor: Record<Entity, string> = {
 
 export const routes = [
   "congregation",
+  "formation",
   "ecole",
   "cantine",
   "marathon",

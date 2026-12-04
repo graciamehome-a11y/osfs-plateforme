@@ -5,7 +5,7 @@ import { updateTag } from "next/cache";
 import { checkPassword, closeSession, openSession, requireAdmin } from "@/lib/auth";
 import { sectionById } from "@/lib/content/schema";
 import { CONTENT_TAG, cleanSection, saveSection } from "@/lib/content/store";
-import { STATUTS, updateSubmission, type Statut } from "@/lib/submissions";
+import { RESERVATIONS_TAG, STATUTS, updateSubmission, type Statut } from "@/lib/submissions";
 
 const langOf = (v: FormDataEntryValue | null) => (v === "en" ? "en" : "fr");
 
@@ -44,5 +44,5 @@ export async function updateSubmissionAction(formData: FormData) {
   const statut = String(formData.get("statut") ?? "") as Statut;
   if (!(statut in STATUTS)) return;
   await updateSubmission(id, { statut, note: String(formData.get("note") ?? "").slice(0, 2000) });
-  updateTag("reservations");
+  updateTag(RESERVATIONS_TAG);
 }

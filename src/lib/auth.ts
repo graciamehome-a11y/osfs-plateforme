@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 
 // Accès à l'administration : un mot de passe commun défini dans les variables
 // d'environnement (ADMIN_PASSWORD, ADMIN_SECRET). Les rôles par responsable
@@ -43,6 +44,7 @@ export async function closeSession() {
 export async function isAdmin() {
   if (!adminConfigured()) return false;
   const v = (await cookies()).get(COOKIE)?.value ?? "";
+  await connection();
   const [exp, sig] = v.split(".");
   if (!exp || !sig || !safeEqual(sig, sign(exp))) return false;
   return Number(exp) > Date.now() / 1000;

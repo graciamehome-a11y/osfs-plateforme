@@ -236,6 +236,59 @@ export const sections: SectionDef[] = [
     ],
   },
   {
+    id: "cantine",
+    label: "Cantine",
+    description: "Présentation, règles d'usage, espaces et tarifs, calendrier de disponibilité. Les demandes de réservation se suivent dans « Demandes reçues ».",
+    fields: [
+      { key: "presentation", label: "Présentation", type: "i18n-long" },
+      { key: "espaces", label: "Espaces, capacité et tarifs", type: "i18n-long" },
+      { key: "menus", label: "Menus de la semaine (année scolaire)", type: "i18n-long" },
+      { key: "rentree", label: "Année scolaire : rentrée", type: "date", help: "Les jours de cours, la cantine sert les élèves et n'est pas louée." },
+      { key: "fin", label: "Année scolaire : fin des cours", type: "date" },
+      { key: "dates_validees", label: "Dates du calendrier validées", type: "bool", help: "Tant que la case n'est pas cochée, un avertissement « dates à confirmer » s'affiche sous le calendrier." },
+    ],
+    lists: [
+      {
+        key: "regles",
+        label: "Règles d'usage",
+        item: "Règle",
+        titleKey: "texte",
+        fields: [{ key: "texte", label: "Règle", type: "i18n" }],
+      },
+      {
+        key: "vacances",
+        label: "Vacances scolaires",
+        item: "Période",
+        titleKey: "libelle",
+        fields: [
+          { key: "libelle", label: "Nom", type: "i18n" },
+          { key: "debut", label: "Début", type: "date" },
+          { key: "fin", label: "Fin", type: "date" },
+        ],
+      },
+      {
+        key: "feries",
+        label: "Jours fériés",
+        item: "Jour férié",
+        titleKey: "libelle",
+        fields: [
+          { key: "libelle", label: "Nom", type: "i18n" },
+          { key: "date", label: "Date", type: "date" },
+        ],
+      },
+      {
+        key: "bloquees",
+        label: "Dates indisponibles (hors réservations du site)",
+        item: "Date",
+        titleKey: "date",
+        fields: [
+          { key: "date", label: "Date", type: "date" },
+          { key: "motif", label: "Motif (interne)", type: "text" },
+        ],
+      },
+    ],
+  },
+  {
     id: "legal",
     label: "Mentions légales et confidentialité",
     description: "Textes des pages Mentions légales et Politique de confidentialité.",

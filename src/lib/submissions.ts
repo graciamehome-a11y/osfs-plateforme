@@ -1,6 +1,7 @@
 import "server-only";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import { cacheLife, cacheTag } from "next/cache";
 import { readJson, writeJson } from "./content/store";
 
 // Demandes reçues par les formulaires publics (réservations, inscriptions, dons, contact).
@@ -59,8 +60,13 @@ export async function updateSubmission(id: string, patch: Partial<Omit<Submissio
   return all[i];
 }
 
+export const RESERVATIONS_TAG = "reservations";
+
 // Dates de la Grande Cantine bloquées par une réservation acceptée.
 export async function datesCantineReservees(): Promise<string[]> {
+  "use cache";
+  cacheTag(RESERVATIONS_TAG);
+  cacheLife("max");
   const all = await listSubmissions();
   return all
     .filter((x) => x.type === "cantine" && x.statut === "accepte" && /^\d{4}-\d{2}-\d{2}$/.test(x.data.date ?? ""))

@@ -446,5 +446,107 @@
         }
       }
     ]
+  },
+  "cantine": {
+    "presentation": {
+      "fr": "La Grande Cantine, ou Cantine Saint-Joseph, sert les repas des élèves pendant l'année scolaire. En dehors des jours de cours, elle peut être louée pour des réceptions : mariages, fêtes, conférences.\n\n[À COMPLÉTER] Présentation de la salle (lieu exact, capacité, équipements).",
+      "en": "The Grande Cantine, or Cantine Saint-Joseph, serves the pupils' meals during the school year. Outside school days, it can be rented for receptions: weddings, parties, conferences.\n\n[TO BE COMPLETED] Description of the hall (exact location, capacity, equipment)."
+    },
+    "espaces": {
+      "fr": "[À COMPLÉTER] Espaces disponibles, capacité et tarifs de location.",
+      "en": "[TO BE COMPLETED] Available spaces, capacity and rental rates."
+    },
+    "menus": {
+      "fr": "",
+      "en": ""
+    },
+    "rentree": "2026-09-14",
+    "fin": "2027-06-30",
+    "dates_validees": false,
+    "regles": [
+      {
+        "id": "r1",
+        "texte": {
+          "fr": "Les jours de cours, la cantine sert les élèves de l'école et n'est pas disponible à la location.",
+          "en": "On school days, the canteen serves the school's pupils and is not available for rental."
+        }
+      },
+      {
+        "id": "r2",
+        "texte": {
+          "fr": "La location est possible les week-ends, pendant les vacances scolaires et les jours fériés.",
+          "en": "Rental is possible on weekends, during school holidays and on public holidays."
+        }
+      },
+      {
+        "id": "r3",
+        "texte": {
+          "fr": "Une réservation n'est définitive qu'après confirmation par le responsable de la cantine.",
+          "en": "A booking is final only once confirmed by the canteen manager."
+        }
+      },
+      {
+        "id": "r4",
+        "texte": {
+          "fr": "[À COMPLÉTER] Horaires d'occupation, caution, état des lieux, nettoyage, nombre maximal d'invités, conditions d'annulation.",
+          "en": "[TO BE COMPLETED] Hours of use, deposit, inspection, cleaning, maximum number of guests, cancellation terms."
+        }
+      }
+    ],
+    "vacances": [
+      {
+        "id": "v1",
+        "libelle": {
+          "fr": "Vacances de Noël",
+          "en": "Christmas holidays"
+        },
+        "debut": "2026-12-19",
+        "fin": "2027-01-03"
+      },
+      {
+        "id": "v2",
+        "libelle": {
+          "fr": "Vacances de Pâques",
+          "en": "Easter holidays"
+        },
+        "debut": "2027-04-03",
+        "fin": "2027-04-18"
+      }
+    ],
+    "feries": [
+      {
+        "id": "f1",
+        "libelle": {
+          "fr": "Noël",
+          "en": "Christmas"
+        },
+        "date": "2026-12-25"
+      },
+      {
+        "id": "f2",
+        "libelle": {
+          "fr": "Jour de l'an",
+          "en": "New Year's Day"
+        },
+        "date": "2027-01-01"
+      },
+      {
+        "id": "f3",
+        "libelle": {
+          "fr": "Fête du travail",
+          "en": "Labour Day"
+        },
+        "date": "2027-05-01"
+      },
+      {
+        "id": "f4",
+        "libelle": {
+          "fr": "Fête de l'indépendance",
+          "en": "Independence Day"
+        },
+        "date": "2027-08-01"
+      }
+    ],
+    "bloquees": []
   }
 }

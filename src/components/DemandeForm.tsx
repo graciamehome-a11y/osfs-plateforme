@@ -5,7 +5,7 @@ import { useState } from "react";
 export type Field = {
   name: string;
   label: string;
-  type?: "text" | "email" | "tel" | "date" | "number" | "select" | "textarea";
+  type?: "text" | "email" | "tel" | "date" | "number" | "select" | "textarea" | "checkbox";
   options?: { value: string; label: string }[];
   required?: boolean;
 };
@@ -20,6 +20,7 @@ export default function DemandeForm({
   labels: { send: string; consent: string; thanks: string; error: string };
 }) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [message, setMessage] = useState("");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -31,7 +32,10 @@ export default function DemandeForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, type, lang: document.documentElement.lang, consent: data.consent === "on" }),
       });
-      setState(res.ok ? "done" : "error");
+      const j = await res.json().catch(() => ({}));
+      if (res.ok && j.ok) return setState("done");
+      setMessage(typeof j.message === "string" ? j.message : "");
+      setState("error");
     } catch {
       setState("error");
     }
@@ -47,7 +51,13 @@ export default function DemandeForm({
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
-      {fields.map((f) => (
+      {fields.map((f) =>
+        f.type === "checkbox" ? (
+          <label key={f.name} className="sm:col-span-2 flex gap-2 text-sm items-start">
+            <input type="checkbox" name={f.name} required={f.required} className="mt-1" />
+            <span>{f.label}</span>
+          </label>
+        ) : (
         <label
           key={f.name}
           className={`text-sm font-medium ${f.type === "textarea" ? "sm:col-span-2" : ""}`}
@@ -74,7 +84,8 @@ export default function DemandeForm({
             />
           )}
         </label>
-      ))}
+        ),
+      )}
       <label className="sm:col-span-2 flex gap-2 text-sm items-start">
         <input type="checkbox" name="consent" required className="mt-1" />
         <span>{labels.consent}</span>
@@ -88,7 +99,7 @@ export default function DemandeForm({
         </button>
         {state === "error" && (
           <p role="alert" className="mt-3 text-sm text-red-700">
-            {labels.error}
+            {message || labels.error}
           </p>
         )}
       </div>

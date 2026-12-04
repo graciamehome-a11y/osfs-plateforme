@@ -16,6 +16,26 @@ const libelles: Record<SubType, string> = {
   contact: "Messages",
 };
 
+const champs: Record<string, string> = {
+  nom: "Nom",
+  prenom: "Prénom",
+  email: "E-mail",
+  tel: "Téléphone",
+  date: "Date souhaitée",
+  type_evt: "Type de réception",
+  invites: "Invités",
+  message: "Message",
+  regles: "Règles acceptées",
+  naissance: "Date de naissance",
+  pays: "Pays",
+  urgence: "Contact d'urgence",
+  distance: "Course",
+  tshirt: "T-shirt",
+  destination: "Destination du don",
+  montant: "Montant (FCFA)",
+  moyen: "Moyen de paiement",
+};
+
 async function Liste({ lang, searchParams }: { lang: string; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
   const type = (TYPES as readonly string[]).includes(String(sp.type)) ? (sp.type as SubType) : "cantine";
@@ -57,8 +77,8 @@ async function Liste({ lang, searchParams }: { lang: string; searchParams: Promi
                   <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-[10rem_1fr]">
                     {Object.entries(s.data).map(([k, v]) => (
                       <div key={k} className="contents">
-                        <dt className="text-gris">{k}</dt>
-                        <dd className="break-words">{v}</dd>
+                        <dt className="text-gris">{champs[k] ?? k}</dt>
+                        <dd className="break-words">{v === "on" ? "Oui" : v}</dd>
                       </div>
                     ))}
                     {s.paiement && (
@@ -70,7 +90,7 @@ async function Liste({ lang, searchParams }: { lang: string; searchParams: Promi
                       </div>
                     )}
                   </dl>
-                  <form action={updateSubmissionAction} className="grid gap-3 sm:grid-cols-[14rem_1fr_auto] sm:items-end">
+                  <form key={`${s.statut}-${s.note}`} action={updateSubmissionAction} className="grid gap-3 sm:grid-cols-[14rem_1fr_auto] sm:items-end">
                     <input type="hidden" name="id" value={s.id} />
                     <label className="block space-y-1">
                       Statut

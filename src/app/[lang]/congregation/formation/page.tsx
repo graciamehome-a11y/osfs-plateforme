@@ -88,7 +88,7 @@ export default async function Page({ params }: PageProps<"/[lang]/congregation/f
       {/* Maître de vocation */}
       <Section id="vocation" separateur>
         <div data-reveal="zoom" className="grid items-center gap-10 rounded-2xl p-8 shadow-[0_30px_70px_-30px_rgba(18,51,94,0.5)] md:grid-cols-[220px_1fr] md:p-14">
-          <Photo alt="" className="mx-auto h-60 w-48 rounded-xl" label={`${fr ? "Portrait" : "Portrait"} ${todo}`} />
+          <Photo alt="" className="mx-auto h-52 w-52 rounded-full" label={`${fr ? "Portrait" : "Portrait"} ${todo}`} />
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-or-fonce">{fr ? "Tu te poses la question ?" : "Are you wondering?"}</p>
             <h2 className="mt-2 text-3xl font-bold text-encre md:text-4xl">{fr ? <>Rencontrer le <em>maître de vocation</em></> : <>Meet the <em>vocation director</em></>}</h2>

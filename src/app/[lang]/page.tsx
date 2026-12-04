@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { dict } from "@/lib/dict";
 import { hasLocale, type Entity, type Locale } from "@/lib/i18n";
 import { getContent } from "@/lib/content/store";
-import { formatDate, list, paragraphs, s, tr } from "@/lib/content/read";
+import { formatDate, list, paragraphs, s, tr, isTodo } from "@/lib/content/read";
 import type { Item } from "@/lib/content/schema";
 import { photos } from "@/lib/photos";
 import { Bouton, CartePhoto, Mots, Photo, Section, Titre } from "@/components/ui";
@@ -163,7 +163,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <Photo src={photos.marathonBanderole} alt={fr ? "Départ du Marathon salésien" : "Start of the Salesian Marathon"} className="h-[420px]" />
           </div>
           <div data-reveal="droite">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-vert">{fr ? "Parakou · chaque année en février" : "Parakou · every February"}</p>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-vert">
+              {isTodo(tr(marathon.prochaine_titre, lang)) ? (fr ? "Parakou · chaque année en février" : "Parakou · every February") : `${fr ? "Bientôt" : "Coming soon"} · ${tr(marathon.prochaine_titre, lang)}`}
+            </p>
             <h2 className="mt-3 text-4xl font-bold text-vert md:text-5xl">{fr ? <>Marathon <em>salésien</em></> : <>Salesian <em>Marathon</em></>}</h2>
             <p className="manuscrit mt-1 text-3xl text-or">{fr ? "Courir, prier, réfléchir" : "Run, pray, reflect"}</p>
             <p className="mt-5 text-lg leading-relaxed text-gris">{paragraphs(tr(marathon.presentation, lang))[0]}</p>

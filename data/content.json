@@ -834,8 +834,8 @@
       "en": "Launched in 2007 by the Oblates of St Francis de Sales, the Salesian Marathon of Parakou combines running, prayer and reflection. Each year it brings together about a thousand runners from several countries.\n\n“Do everything through love, nothing through force.” Saint Francis de Sales"
     },
     "prochaine_titre": {
-      "fr": "[À COMPLÉTER] Prochaine édition",
-      "en": "[TO BE COMPLETED] Next edition"
+      "fr": "19e édition · février 2027",
+      "en": "19th edition · February 2027"
     },
     "prochaine_date": "",
     "lieu": {
@@ -859,10 +859,10 @@
       },
       {
         "id": "c4",
-        "valeur": "16",
+        "valeur": "18",
         "libelle": {
-          "fr": "Éditions (2024)",
-          "en": "Editions (2024)"
+          "fr": "Éditions (2026)",
+          "en": "Editions (2026)"
         }
       },
       {
@@ -976,6 +976,34 @@
       }
     ],
     "editions": [
+      {
+        "id": "e18",
+        "titre": {
+          "fr": "18e édition",
+          "en": "18th edition"
+        },
+        "date": "",
+        "annee": "2026",
+        "texte": {
+          "fr": "",
+          "en": ""
+        },
+        "lien": ""
+      },
+      {
+        "id": "e17",
+        "titre": {
+          "fr": "17e édition",
+          "en": "17th edition"
+        },
+        "date": "",
+        "annee": "2025",
+        "texte": {
+          "fr": "",
+          "en": ""
+        },
+        "lien": ""
+      },
       {
         "id": "e16",
         "titre": {

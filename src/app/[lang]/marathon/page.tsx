@@ -57,9 +57,22 @@ export default async function Page({ params }: PageProps<"/[lang]/marathon">) {
             {date ? (
               <Rebours date={date} l={fr ? { j: "jours", h: "heures", m: "minutes", s: "secondes" } : { j: "days", h: "hours", m: "minutes", s: "seconds" }} />
             ) : null}
+            {!isTodo(prochaine) && (
+              <p className="inline-flex items-center gap-3 rounded-full border border-or/60 bg-black/25 px-5 py-2 backdrop-blur">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-or">{fr ? "Prochaine édition" : "Next edition"}</span>
+                <span className="font-serif text-xl text-white">{prochaine}</span>
+              </p>
+            )}
             <p className="text-white/85">
-              {fr ? "Prochaine édition : " : "Next edition: "}
-              {date ? `${isTodo(prochaine) ? "" : `${prochaine}, `}${formatDate(date, lang)}` : fr ? "chaque année en février, date [À COMPLÉTER]" : "every February, date [TO BE COMPLETED]"}
+              {date
+                ? `${fr ? "Le " : "On "}${formatDate(date, lang)}`
+                : isTodo(prochaine)
+                  ? fr
+                    ? "Prochaine édition : chaque année en février, date [À COMPLÉTER]"
+                    : "Next edition: every February, date [TO BE COMPLETED]"
+                  : fr
+                    ? "Date exacte : [À COMPLÉTER]"
+                    : "Exact date: [TO BE COMPLETED]"}
             </p>
           </div>
           <div className="fondu mt-8 flex flex-wrap gap-4" style={{ "--d": "1250ms" } as React.CSSProperties}>

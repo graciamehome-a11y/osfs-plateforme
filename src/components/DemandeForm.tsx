@@ -29,7 +29,7 @@ export default function DemandeForm({
       const res = await fetch("/api/demande", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, type, consent: data.consent === "on" }),
+        body: JSON.stringify({ ...data, type, lang: document.documentElement.lang, consent: data.consent === "on" }),
       });
       setState(res.ok ? "done" : "error");
     } catch {

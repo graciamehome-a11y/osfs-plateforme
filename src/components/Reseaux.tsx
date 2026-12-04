@@ -1,42 +1,21 @@
-import { reseaux } from "@/lib/social";
+import { getSection } from "@/lib/content/store";
+import { list, s } from "@/lib/content/read";
 import type { Locale } from "@/lib/i18n";
 
-const items = [
-  { key: "facebook", label: "Facebook", color: "#1877f2" },
-  { key: "tiktok", label: "TikTok", color: "#111111" },
-  { key: "youtube", label: "YouTube", color: "#ff0000" },
-] as const;
-
-export default function Reseaux({ lang, dark = false }: { lang: Locale; dark?: boolean }) {
-  const fr = lang === "fr";
+// Liens vers les réseaux sociaux, gérés dans Administration > Paramètres du site.
+export default async function Reseaux({ lang }: { lang: Locale }) {
+  const site = await getSection("site");
+  const items = list(site, "reseaux").filter((r) => s(r, "url"));
+  if (items.length === 0) return null;
   return (
-    <div>
-      <p className={`text-xs uppercase tracking-[0.2em] ${dark ? "text-white/70" : "text-gris"}`}>
-        {fr ? "Suivez-nous" : "Follow us"}
-      </p>
-      <ul className="mt-3 flex flex-wrap gap-2">
-        {items.map((i) => {
-          const url = reseaux[i.key];
-          const base = "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold";
-          return (
-            <li key={i.key}>
-              {url ? (
-                <a href={url} target="_blank" rel="noopener noreferrer" className={`${base} text-white hover:brightness-110`} style={{ background: i.color }}>
-                  <span aria-hidden className="h-2 w-2 rounded-full bg-white/90" />
-                  {i.label}
-                </a>
-              ) : (
-                <span
-                  title={fr ? "Lien à confirmer par les OSFS" : "Link to be confirmed by the OSFS"}
-                  className={`${base} border border-dashed ${dark ? "border-white/40 text-white/60" : "border-trait text-gris"}`}
-                >
-                  {i.label} · {fr ? "bientôt" : "soon"}
-                </span>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+    <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label={lang === "fr" ? "Réseaux sociaux" : "Social media"}>
+      {items.map((r) => (
+        <li key={r.id}>
+          <a href={s(r, "url")} target="_blank" rel="noopener noreferrer" className="text-gris hover:text-bordeaux underline-offset-4 hover:underline">
+            {s(r, "nom")}
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }

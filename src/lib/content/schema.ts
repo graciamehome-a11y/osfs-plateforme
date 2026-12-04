@@ -1,0 +1,119 @@
+// Schéma du contenu modifiable depuis l'administration.
+// Chaque section du site décrit ses champs ; l'éditeur d'administration et la
+// validation côté serveur sont générés à partir de ces définitions.
+
+export type FieldType =
+  | "i18n" // texte court bilingue
+  | "i18n-long" // texte long bilingue (paragraphes séparés par une ligne vide)
+  | "text"
+  | "url"
+  | "email"
+  | "date"
+  | "number"
+  | "bool"
+  | "select";
+
+export type Field = {
+  key: string;
+  label: string;
+  type: FieldType;
+  help?: string;
+  options?: { value: string; label: string }[];
+};
+
+export type ListDef = {
+  key: string;
+  label: string;
+  item: string; // libellé d'un élément, ex. « Actualité »
+  titleKey: string; // champ affiché dans le résumé de l'élément
+  fields: Field[];
+};
+
+export type SectionDef = {
+  id: string;
+  label: string;
+  description: string;
+  fields: Field[];
+  lists: ListDef[];
+};
+
+export type I18n = { fr: string; en: string };
+export type Item = Record<string, unknown> & { id: string };
+export type SectionData = Record<string, unknown>;
+export type Content = Record<string, SectionData>;
+
+const entites = [
+  { value: "congregation", label: "Congrégation" },
+  { value: "formation", label: "Formation" },
+  { value: "ecole", label: "École" },
+  { value: "cantine", label: "Cantine" },
+  { value: "marathon", label: "Marathon" },
+];
+
+const intro: Field = { key: "intro", label: "Introduction", type: "i18n-long" };
+
+export const sections: SectionDef[] = [
+  {
+    id: "site",
+    label: "Paramètres du site",
+    description: "Réseaux sociaux, coordonnées générales et phrase d'accroche.",
+    fields: [
+      { key: "tagline", label: "Phrase d'accroche", type: "i18n" },
+      { key: "intro", label: "Présentation sur l'accueil", type: "i18n-long" },
+      { key: "email", label: "E-mail de contact", type: "email" },
+      { key: "adresse", label: "Adresse postale", type: "i18n" },
+      { key: "telephone", label: "Téléphone", type: "text" },
+      { key: "intl", label: "Site international des OSFS", type: "url" },
+    ],
+    lists: [
+      {
+        key: "reseaux",
+        label: "Réseaux sociaux",
+        item: "Réseau",
+        titleKey: "nom",
+        fields: [
+          { key: "nom", label: "Nom (Facebook, TikTok, YouTube…)", type: "text" },
+          { key: "url", label: "Adresse de la page", type: "url", help: "Laisser vide pour masquer le réseau." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "actualites",
+    label: "Actualités",
+    description: "Actualités affichées sur l'accueil. Une actualité « À la une » est mise en avant en haut de l'accueil.",
+    fields: [],
+    lists: [
+      {
+        key: "items",
+        label: "Actualités",
+        item: "Actualité",
+        titleKey: "titre",
+        fields: [
+          { key: "titre", label: "Titre", type: "i18n" },
+          { key: "date", label: "Date", type: "date" },
+          { key: "entite", label: "Rubrique", type: "select", options: entites },
+          { key: "texte", label: "Texte", type: "i18n-long" },
+          { key: "lien", label: "Lien (facultatif)", type: "url" },
+          { key: "une", label: "À la une", type: "bool", help: "Une seule actualité à la une : la plus récente cochée est affichée." },
+          { key: "publie", label: "Publiée", type: "bool" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "legal",
+    label: "Mentions légales et confidentialité",
+    description: "Textes des pages Mentions légales et Politique de confidentialité.",
+    fields: [
+      { key: "mentions", label: "Mentions légales", type: "i18n-long" },
+      { key: "confidentialite", label: "Politique de confidentialité", type: "i18n-long" },
+      { key: "maj", label: "Date de mise à jour", type: "date" },
+    ],
+    lists: [],
+  },
+];
+
+export const sectionById = (id: string) => sections.find((s) => s.id === id);
+
+export { intro, entites };

@@ -41,3 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# données saisies localement (demandes, données personnelles)
+/data/submissions.json
+
+!.env.example

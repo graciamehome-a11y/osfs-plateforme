@@ -1,0 +1,88 @@
+{
+  "site": {
+    "tagline": {
+      "fr": "Vivre et annoncer l'Évangile dans l'esprit de saint François de Sales",
+      "en": "Living and proclaiming the Gospel in the spirit of Saint Francis de Sales"
+    },
+    "intro": {
+      "fr": "Les Oblats de Saint François de Sales sont présents au Bénin, autour de Parakou et de Djougou : vie religieuse, paroisses, éducation des jeunes, formation et sport.",
+      "en": "The Oblates of St Francis de Sales are present in Benin, around Parakou and Djougou: religious life, parishes, youth education, formation and sport."
+    },
+    "email": "info@desaleswa.org",
+    "adresse": {
+      "fr": "BP 216, Parakou, Bénin",
+      "en": "PO Box 216, Parakou, Benin"
+    },
+    "telephone": "",
+    "intl": "https://www.oblates.org",
+    "reseaux": [
+      {
+        "id": "facebook",
+        "nom": "Facebook",
+        "url": "https://www.facebook.com/profile.php?id=100080253506575"
+      },
+      {
+        "id": "tiktok",
+        "nom": "TikTok",
+        "url": ""
+      },
+      {
+        "id": "youtube",
+        "nom": "YouTube",
+        "url": ""
+      },
+      {
+        "id": "instagram",
+        "nom": "Instagram",
+        "url": ""
+      }
+    ]
+  },
+  "actualites": {
+    "items": [
+      {
+        "id": "profession-2024",
+        "titre": {
+          "fr": "Première profession religieuse de trois frères",
+          "en": "First religious profession of three brothers"
+        },
+        "date": "2024-08-09",
+        "entite": "formation",
+        "texte": {
+          "fr": "Trois frères ont prononcé leur première profession religieuse au noviciat des Oblats, à Parakou. La messe était présidée par le Père Symphorien Noudéhou Gbaguidi, supérieur provincial.",
+          "en": "Three brothers made their first religious profession at the Oblate novitiate in Parakou. The Mass was presided over by Father Symphorien Noudéhou Gbaguidi, provincial superior."
+        },
+        "lien": "https://desaleswa.org/premiere-profession-religieuse-en-2024/",
+        "une": true,
+        "publie": true
+      },
+      {
+        "id": "marathon-16",
+        "titre": {
+          "fr": "16e Marathon salésien de Parakou",
+          "en": "16th Salesian Marathon of Parakou"
+        },
+        "date": "2024-02-10",
+        "entite": "marathon",
+        "texte": {
+          "fr": "La 16e édition du Marathon salésien a réuni des coureurs de plusieurs pays à Parakou. Les statistiques et les résultats sont publiés sur l'ancien site de la province.",
+          "en": "The 16th Salesian Marathon brought together runners from several countries in Parakou. Statistics and results are published on the former province website."
+        },
+        "lien": "https://desaleswa.org/resultats-marathon/",
+        "une": false,
+        "publie": true
+      }
+    ]
+  },
+  "legal": {
+    "mentions": {
+      "fr": "Éditeur du site\n\nCongrégation des Oblats de Saint François de Sales (OSFS), Province France-Afrique de l'Ouest, Entité Bénin. BP 216, Parakou, Bénin.\n\n[À COMPLÉTER] Forme juridique, numéro d'enregistrement et représentant légal de l'entité éditrice.\n\n[À COMPLÉTER] Directeur ou directrice de la publication (nom et fonction).\n\nContact\n\nPour toute question sur le site : info@desaleswa.org, ou le formulaire de la page Contact.\n\nHébergement\n\nLe site est hébergé par Vercel Inc., Californie, États-Unis (vercel.com).\n\nPropriété intellectuelle\n\nLes textes, photographies, logos et le blason présents sur ce site appartiennent à la Congrégation ou à leurs auteurs. Toute reproduction sans autorisation écrite est interdite.\n\nLiens externes\n\nLe site renvoie vers des sites tiers (réseaux sociaux, prestataire de paiement, site international). La Congrégation n'est pas responsable de leur contenu.",
+      "en": "Publisher\n\nCongregation of the Oblates of St Francis de Sales (OSFS), France-West Africa Province, Benin Entity. PO Box 216, Parakou, Benin.\n\n[TO BE COMPLETED] Legal form, registration number and legal representative of the publishing entity.\n\n[TO BE COMPLETED] Publication director (name and role).\n\nContact\n\nFor any question about the website: info@desaleswa.org, or the form on the Contact page.\n\nHosting\n\nThe website is hosted by Vercel Inc., California, United States (vercel.com).\n\nIntellectual property\n\nThe texts, photographs, logos and coat of arms on this website belong to the Congregation or to their authors. Any reproduction without written permission is prohibited.\n\nExternal links\n\nThe website links to third-party sites (social media, payment provider, international website). The Congregation is not responsible for their content."
+    },
+    "confidentialite": {
+      "fr": "Responsable du traitement\n\n[À COMPLÉTER] Entité responsable des données personnelles et personne à contacter (nom, fonction, e-mail).\n\nDonnées collectées\n\nLe site ne recueille que les données saisies dans ses formulaires : demande de réservation de la cantine, inscription au Marathon salésien, don et message de contact. Selon le formulaire : nom, prénom, e-mail, téléphone, date de naissance, pays, personne à contacter en cas d'urgence, détails de la demande.\n\nFinalités\n\nCes données servent uniquement à traiter votre demande : répondre à une réservation, gérer une inscription, enregistrer un don et en délivrer le reçu, répondre à un message. Elles ne sont ni vendues ni cédées.\n\nPaiement\n\nLes paiements en ligne (dons) sont traités par le prestataire FedaPay. Le site ne voit ni ne conserve aucune donnée de carte bancaire ni de compte Mobile Money.\n\nDurée de conservation\n\n[À COMPLÉTER] Durée de conservation pour chaque type de demande (réservations, inscriptions, dons, messages).\n\nCookies\n\nLe site n'utilise aucun cookie publicitaire ni de mesure d'audience. Un seul cookie technique est déposé, pour les responsables connectés à l'administration.\n\nVos droits\n\nVous pouvez demander l'accès, la rectification ou la suppression de vos données, et vous opposer à leur traitement, en écrivant à info@desaleswa.org. Au Bénin, vous pouvez saisir l'Autorité de Protection des Données à caractère Personnel (APDP).",
+      "en": "Data controller\n\n[TO BE COMPLETED] Entity responsible for personal data and contact person (name, role, email).\n\nData collected\n\nThe website only collects the data entered in its forms: canteen booking request, Salesian Marathon registration, donation and contact message. Depending on the form: last name, first name, email, phone, date of birth, country, emergency contact, request details.\n\nPurposes\n\nThis data is used only to process your request: reply to a booking, manage a registration, record a donation and issue its receipt, answer a message. It is never sold or transferred.\n\nPayment\n\nOnline payments (donations) are processed by the provider FedaPay. The website never sees or stores any bank card or Mobile Money account data.\n\nRetention period\n\n[TO BE COMPLETED] Retention period for each type of request (bookings, registrations, donations, messages).\n\nCookies\n\nThe website uses no advertising or audience measurement cookies. A single technical cookie is set, for managers signed in to the administration area.\n\nYour rights\n\nYou may request access to, correction or deletion of your data, and object to its processing, by writing to info@desaleswa.org. In Benin, you may refer to the Personal Data Protection Authority (APDP)."
+    },
+    "maj": "2026-12-04"
+  }
+}
